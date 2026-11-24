@@ -14,8 +14,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Compe"
         android:usesCleartextTraffic="true">
-
-
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -28,6 +26,14 @@
         </activity>
         <activity
             android:name=".BookmarkActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".TambahPanitiaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".TambahLombaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
