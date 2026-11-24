@@ -170,19 +170,11 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <CheckBox
-            android:id="@+id/cbKonfirmasi"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Saya memastikan data profil di atas sudah benar"
-            android:textSize="14sp" />
-
         <Button
             android:id="@+id/btnSimpan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="24dp"
             android:text="Simpan" />
 
         <Button
