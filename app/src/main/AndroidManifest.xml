@@ -42,7 +42,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".NewEventActivity"
+            android:name=".TambahLombaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
