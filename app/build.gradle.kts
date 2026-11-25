@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("kotlin-parcelize")
 }
 
 android {
@@ -50,4 +51,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation("androidx.viewpager2:viewpager2:1.1.0")
     implementation("com.android.volley:volley:1.2.1")
+    implementation("org.jetbrains.kotlin:kotlin-parcelize-runtime:2.1.0")
+
 }
