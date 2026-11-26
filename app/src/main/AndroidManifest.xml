@@ -17,8 +17,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize">
-        </activity>
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".BookmarkActivity"
             android:exported="false"
@@ -44,7 +43,15 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".TambahLombaActivity"
-            android:exported="false"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".EditPanitiaActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".EditLombaActivity"
+            android:exported="true"
             android:windowSoftInputMode="adjustResize" />
     </application>
 
