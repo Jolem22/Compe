@@ -1,5 +1,6 @@
 package com.jolemdev.compe
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -10,6 +11,8 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import androidx.viewpager2.widget.ViewPager2
 import com.jolemdev.compe.databinding.FragmentHomeBinding
+import com.jolemdev.compe.databinding.FragmentHomeLombaBinding
+import com.squareup.picasso.Picasso
 
 class HomeFragment : Fragment() {
 
@@ -20,11 +23,14 @@ class HomeFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate layout untuk fragment ini
-        return inflater.inflate(R.layout.fragment_home, container, false)
+        binding = FragmentHomeBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+
 
         // Ambil referensi ViewPager2 dan TabLayout dari layout
         val viewPager = view.findViewById<ViewPager2>(R.id.homeViewPager)
@@ -42,5 +48,22 @@ class HomeFragment : Fragment() {
                 1 -> tab.text = "Rekrutmen"
             }
         }.attach()
+    }
+
+    private fun loadUserHeader() {
+        val sharedPref = requireActivity().getSharedPreferences("USER_SESSION", Context.MODE_PRIVATE)
+        val username = sharedPref.getString("USERNAME", "Nama")
+        val nrp = sharedPref.getString("NRP", "NRP")
+        val photoUrl = sharedPref.getString("PHOTO", "")
+
+        // Sesuaikan ID ini dengan ID TextView & ImageView di fragment_home.xml kamu
+        binding.txtUsername.text = username
+        binding.txtNRP.text = nrp
+
+        if (!photoUrl.isNullOrEmpty()) {
+            Picasso.get()
+                .load(photoUrl)
+                .into(binding.imageViewProfile)
+        }
     }
 }

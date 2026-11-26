@@ -43,6 +43,17 @@ class LoginActivity : AppCompatActivity() {
                     Log.d("apiresult", response)
                     val obj = JSONObject(response)
                     if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                        val user = obj.getJSONObject("data") // <-- Tambahkan baris ini
+
+                        val sharedPref = getSharedPreferences("USER_SESSION", MODE_PRIVATE)
+                        with(sharedPref.edit()) {
+                            putInt("USER_ID", user.getInt("id"))
+                            putString("USERNAME", user.getString("username"))
+                            putString("NRP", user.getString("nrp"))
+                            putString("PHOTO", user.optString("photo_profile", ""))
+                            apply()
+                        }
+
                         Toast.makeText(this, "Login Berhasil!", Toast.LENGTH_SHORT).show()
 
                         // Pindah ke MainActivity utama

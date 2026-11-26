@@ -8,13 +8,13 @@
     tools:context=".HomeFragment">
 
     <TextView
-        android:id="@+id/txtNameUser"
+        android:id="@+id/txtUsername"
         android:layout_width="150dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:layout_marginEnd="50dp"
         android:fontFamily="@font/alice"
-        android:text="Nama"
+        android:text="Username"
         android:textColor="#FFFFFF"
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -32,7 +32,7 @@
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtNameUser" />
+        app:layout_constraintTop_toBottomOf="@+id/txtUsername" />
 
     <androidx.cardview.widget.CardView
         android:id="@+id/btnBookmark"
@@ -45,7 +45,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
-            android:id="@+id/imageView"
+            android:id="@+id/imageViewBookmark"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/buttonbookmark" />
@@ -82,7 +82,7 @@
         app:boxCornerRadiusTopStart="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtNameUser"
+        app:layout_constraintTop_toBottomOf="@+id/txtUsername"
         app:startIconDrawable="@drawable/baseline_search_24">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -108,7 +108,6 @@
         app:layout_constraintTop_toBottomOf="@+id/txtHomeSearchBar">
 
         <com.google.android.material.tabs.TabItem
-            android:id="@+id/tabItemLomba"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="#FFFFFF"
@@ -117,7 +116,6 @@
             android:text="Lomba" />
 
         <com.google.android.material.tabs.TabItem
-            android:id="@+id/tabItemRekrutmen"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Rekrutmen" />
