@@ -1,5 +1,6 @@
 package com.jolemdev.compe
 
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -9,21 +10,35 @@ import com.jolemdev.compe.databinding.ActivityRegisterBinding
 
 import android.util.Log
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import com.android.volley.Request
 import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import org.json.JSONObject
+import android.util.Base64
 
 class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
+    private var selectedImageUri: Uri? = null
+
+    private val pickImageLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        uri?.let {
+            selectedImageUri = it
+            binding.imgAvatarReg.setImageURI(it) // Tampilkan gambar yang dipilih di ImageView
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         // Gunakan AI Gemini 3.6 Flash
-        // Logika agar Radio Button Laki-laki dan Perempuan saling melepas centang
+        binding.imgAvatarReg.setOnClickListener {
+            pickImageLauncher.launch("image/*")
+        }
+
         binding.rdoLakiReg.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) binding.rdoPerempuanReg.isChecked = false
         }
@@ -67,10 +82,23 @@ class RegisterActivity : AppCompatActivity() {
                     params["jurusan"] = jurusan
                     params["email"] = email
                     params["jenis_kelamin"] = jenisKelamin
+                    selectedImageUri?.let { uri ->
+                        params["image"] = uriToBase64(uri)
+                    }
                     return params
                 }
             }
             q.add(stringRequest)
+        }
+    }
+
+    private fun uriToBase64(uri: Uri): String {
+        return try {
+            val inputStream = contentResolver.openInputStream(uri)
+            val bytes = inputStream?.readBytes()
+            if (bytes != null) Base64.encodeToString(bytes, Base64.DEFAULT) else ""
+        } catch (e: Exception) {
+            ""
         }
     }
 }
