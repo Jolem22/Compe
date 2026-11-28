@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import androidx.viewpager2.widget.ViewPager2
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.jolemdev.compe.databinding.FragmentHomeBinding
 import com.jolemdev.compe.databinding.FragmentHomeLombaBinding
 import com.squareup.picasso.Picasso
@@ -30,19 +31,20 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        loadUserHeader()
 
-
-        // Ambil referensi ViewPager2 dan TabLayout dari layout
-        val viewPager = view.findViewById<ViewPager2>(R.id.homeViewPager)
-        val tabLayout = view.findViewById<TabLayout>(R.id.homeTabLayout)
+        binding.btnProfile.setOnClickListener {
+            val bottomNav = activity?.findViewById<BottomNavigationView>(R.id.bottomNav)
+            bottomNav?.selectedItemId = R.id.itemProfile // Sesuaikan ID menu Profile kamu
+        }
 
         // Buat adapter dan pasang ke ViewPager2
         val adapter = HomePagerAdapter(childFragmentManager, lifecycle)
-        viewPager.adapter = adapter
+        binding.homeViewPager.adapter = adapter
 
         // Hubungkan TabLayout dengan ViewPager2 menggunakan TabLayoutMediator
         // Saat tab diklik -> ViewPager geser, saat ViewPager digeser -> tab ikut berubah
-        TabLayoutMediator(tabLayout, viewPager) { tab, position ->
+        TabLayoutMediator(binding.homeTabLayout, binding.homeViewPager) { tab, position ->
             when (position) {
                 0 -> tab.text = "Lomba"
                 1 -> tab.text = "Rekrutmen"
@@ -51,12 +53,10 @@ class HomeFragment : Fragment() {
     }
 
     private fun loadUserHeader() {
-        val sharedPref = requireActivity().getSharedPreferences("USER_SESSION", Context.MODE_PRIVATE)
-        val username = sharedPref.getString("USERNAME", "Nama")
-        val nrp = sharedPref.getString("NRP", "NRP")
-        val photoUrl = sharedPref.getString("PHOTO", "")
+        val username = activity?.intent?.getStringExtra("USERNAME")
+        val nrp = activity?.intent?.getStringExtra("NRP")
+        val photoUrl = activity?.intent?.getStringExtra("PHOTO")
 
-        // Sesuaikan ID ini dengan ID TextView & ImageView di fragment_home.xml kamu
         binding.txtUsername.text = username
         binding.txtNRP.text = nrp
 

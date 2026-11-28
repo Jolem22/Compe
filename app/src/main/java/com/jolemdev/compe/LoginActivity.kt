@@ -43,21 +43,27 @@ class LoginActivity : AppCompatActivity() {
                     Log.d("apiresult", response)
                     val obj = JSONObject(response)
                     if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
-                        val user = obj.getJSONObject("data") // <-- Tambahkan baris ini
+                        val user = obj.getJSONObject("data")
 
-                        val sharedPref = getSharedPreferences("USER_SESSION", MODE_PRIVATE)
-                        with(sharedPref.edit()) {
-                            putInt("USER_ID", user.getInt("id"))
-                            putString("USERNAME", user.getString("username"))
-                            putString("NRP", user.getString("nrp"))
-                            putString("PHOTO", user.optString("photo_profile", ""))
-                            apply()
+                        val userId = user.getInt("id")
+                        val username = user.getString("username")
+                        val nrp = user.getString("nrp")
+                        // Pastikan key "photo_profile" sama persis dengan yang muncul di Logcat "apiresult"
+                        var photoUrl = user.optString("photo_profile", "")
+
+                        // Jika di database cuma tersimpan nama file (misal "foto.jpg"), gabungkan dengan URL folder server:
+                        if (photoUrl.isNotEmpty() && !photoUrl.startsWith("http")) {
+                            photoUrl = "http://10.0.2.2/uas_nmp/$photoUrl" // sesuaikan folder gambarnya
                         }
 
                         Toast.makeText(this, "Login Berhasil!", Toast.LENGTH_SHORT).show()
 
-                        // Pindah ke MainActivity utama
+                        // Kirim data ke MainActivity pakai Intent (Materi Week 12)
                         val intent = Intent(this, MainActivity::class.java)
+                        intent.putExtra("USER_ID", userId)
+                        intent.putExtra("USERNAME", username)
+                        intent.putExtra("NRP", nrp)
+                        intent.putExtra("PHOTO", photoUrl)
                         startActivity(intent)
                         finish()
                     } else {

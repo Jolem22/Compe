@@ -52,6 +52,7 @@ class RegisterActivity : AppCompatActivity() {
             val nrp = binding.ptxtNRPReg.text.toString()
             val jurusan = binding.ptxtJurusanReg.text.toString()
             val email = binding.ptxtEmailReg.text.toString()
+            val linkpp = binding.ptxtLinkPPReg.text.toString()
             val jenisKelamin = if (binding.rdoLakiReg.isChecked) "Laki-laki" else "Perempuan"
 
             val q = Volley.newRequestQueue(this)
@@ -81,6 +82,7 @@ class RegisterActivity : AppCompatActivity() {
                     params["nrp"] = nrp
                     params["jurusan"] = jurusan
                     params["email"] = email
+                    params["photo_profile"] = linkpp
                     params["jenis_kelamin"] = jenisKelamin
                     selectedImageUri?.let { uri ->
                         params["image"] = uriToBase64(uri)
