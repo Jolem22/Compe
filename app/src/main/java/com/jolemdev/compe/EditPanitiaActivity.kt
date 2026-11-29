@@ -4,14 +4,11 @@ import android.app.DatePickerDialog
 import android.os.Bundle
 import android.widget.EditText
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.jolemdev.compe.databinding.ActivityEditPanitiaBinding
-import com.jolemdev.compe.databinding.ActivityTambahPanitiaBinding
 import java.util.Calendar
 import java.util.Locale
+import java.text.SimpleDateFormat
 
 class EditPanitiaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditPanitiaBinding
@@ -63,14 +60,10 @@ class EditPanitiaActivity : AppCompatActivity() {
         val dialog = DatePickerDialog(
             this,
             { _, selectedYear, selectedMonth, selectedDay ->
-                val tanggalFormat = String.format(
-                    Locale.US,
-                    "%04d-%02d-%02d",
-                    selectedYear,
-                    selectedMonth + 1,
-                    selectedDay
-                )
-                targetEditText.setText(tanggalFormat)
+                val tanggalDipilih = Calendar.getInstance()
+                tanggalDipilih.set(selectedYear, selectedMonth, selectedDay)
+                val formatTanggal = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                targetEditText.setText(formatTanggal.format(tanggalDipilih.time))
             },
             tahun,
             bulan,

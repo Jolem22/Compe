@@ -15,12 +15,15 @@ import org.json.JSONObject
 
 class DaftarEventActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDaftarEventBinding
-    private var userId: Int = 1 // Sesuaikan dengan user_id pengguna yang sedang login
+    private var userId: Int = 1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDaftarEventBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Activity pemanggil harus mengirim "USER_ID"
+        userId = intent.getIntExtra("USER_ID", 1)
 
         // Tombol Kembali (Back)
         binding.btnBackDaftarEvent.setOnClickListener { finish() }
@@ -67,8 +70,8 @@ class DaftarEventActivity : AppCompatActivity() {
                                     id = item.getInt("id"),
                                     title = item.getString("judul"),
                                     description = item.getString("deskripsi"),
-                                    contact = "CP: " + item.optString("kontak_telp", "-"),
-                                    imageUrl = item.optString("image_url", "")
+                                    contact = item.getString("kontak_telp"),
+                                    imageUrl = item.getString("image_url")
                                 )
                             )
                         }
@@ -115,8 +118,8 @@ class DaftarEventActivity : AppCompatActivity() {
                                     id = item.getInt("id"),
                                     title = item.getString("nama_acara"),
                                     description = item.getString("deskripsi"),
-                                    contact = "CP: " + item.optString("kontak_telp", "-"),
-                                    imageUrl = item.optString("image_url", "")
+                                    contact = item.getString("kontak_telp"),
+                                    imageUrl = item.getString("image_url")
                                 )
                             )
                         }

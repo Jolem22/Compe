@@ -1,32 +1,26 @@
 package com.jolemdev.compe
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.util.Log
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
-import com.jolemdev.compe.databinding.FragmentEditProfileBinding
+import com.jolemdev.compe.databinding.ActivityEditProfileBinding
 import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
-class EditProfileFragment : Fragment() {
-    private lateinit var binding: FragmentEditProfileBinding
+class EditProfileActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityEditProfileBinding
     private var userId: Int = 1
     private val baseUrl = "http://10.0.2.2/uas_nmp"
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        binding = FragmentEditProfileBinding.inflate(inflater, container, false)
-        return binding.root
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityEditProfileBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         val daftarJurusan = arrayOf(
             "Teknik Informatika",
@@ -41,42 +35,38 @@ class EditProfileFragment : Fragment() {
         )
 
         val adapter = ArrayAdapter(
-            requireContext(),
+            this,
             android.R.layout.simple_spinner_item,
             daftarJurusan
         )
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spnEditJurusan.adapter = adapter
 
-        arguments?.let { args ->
-            userId = args.getInt("user_id", 1)
-            binding.txtEditNrp.setText(args.getString("nrp", ""))
-            binding.txtEditNama.setText(args.getString("username", ""))
-            binding.txtEditEmail.setText(args.getString("email", ""))
+        userId = intent.getIntExtra("user_id", 1)
+        binding.txtEditNrp.setText(intent.getStringExtra("nrp") ?: "")
+        binding.txtEditNama.setText(intent.getStringExtra("username") ?: "")
+        binding.txtEditEmail.setText(intent.getStringExtra("email") ?: "")
 
-            val photoUrl = args.getString("photo_profile", "")
-            binding.txtEditPhotoProfile.setText(photoUrl)
-            if(photoUrl.isNotEmpty()) {
-                val fullUrl = if (!photoUrl.startsWith("http")) "$baseUrl/$photoUrl" else photoUrl
-                Picasso.get()
-                    .load(fullUrl)
-                    .placeholder(R.drawable.baseline_person_24)
-                    .error(R.drawable.baseline_person_24)
-                    .into(binding.imgEditAvatar)
-            }
+        val photoUrl = intent.getStringExtra("photo_profile") ?: ""
+        binding.txtEditPhotoProfile.setText(photoUrl)
+        if (photoUrl.isNotEmpty()) {
+            val fullUrl = if (!photoUrl.startsWith("http")) "$baseUrl/$photoUrl" else photoUrl
+            Picasso.get()
+                .load(fullUrl)
+                .into(binding.imgEditAvatar)
+        }
 
-            val jurusanSaatIni = args.getString("jurusan", "")
-            val pos = daftarJurusan.indexOf(jurusanSaatIni)
-            if(pos >= 0) {
-                binding.spnEditJurusan.setSelection(pos)
-            }
+        val jurusanSaatIni = intent.getStringExtra("jurusan") ?: ""
+        val pos = daftarJurusan.indexOf(jurusanSaatIni)
+        if (pos >= 0) {
+            binding.spnEditJurusan.setSelection(pos)
+        }
 
-            val jk = args.getString("jenis_kelamin", "")
-            if(jk == "Laki-laki") {
-                binding.rbLakiLaki.isChecked = true
-            } else if(jk == "Perempuan") {
-                binding.rbPerempuan.isChecked = true
-            }
+        val jk = intent.getStringExtra("jenis_kelamin") ?: ""
+        if (jk == "Laki-laki") {
+            binding.rbLakiLaki.isChecked = true
+        } else if (jk == "Perempuan") {
+            binding.rbPerempuan.isChecked = true
         }
 
         binding.btnSimpan.setOnClickListener {
@@ -84,7 +74,7 @@ class EditProfileFragment : Fragment() {
         }
 
         binding.btnBatal.setOnClickListener {
-            parentFragmentManager.popBackStack()
+            finish()
         }
     }
 
@@ -103,32 +93,31 @@ class EditProfileFragment : Fragment() {
         }
 
         if(nrp.isEmpty() || username.isEmpty() || email.isEmpty()) {
-            Toast.makeText(requireContext(), "NRP, Username, dan Email tidak boleh kosong", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "NRP, Username, dan Email tidak boleh kosong", Toast.LENGTH_SHORT).show()
             return
         }
 
         if(jenisKelamin.isEmpty()) {
-            Toast.makeText(requireContext(), "Pilih jenis kelamin terlebih dahulu", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Pilih jenis kelamin terlebih dahulu", Toast.LENGTH_SHORT).show()
             return
         }
 
         val url = "$baseUrl/update_profil.php"
-        val queue = Volley.newRequestQueue(requireContext())
+        val queue = Volley.newRequestQueue(this)
 
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
             { response ->
                 Log.d("apiresult", response)
                 val jsonObj = JSONObject(response)
-                Toast.makeText(requireContext(), jsonObj.getString("message"), Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, jsonObj.getString("message"), Toast.LENGTH_SHORT).show()
                 if (jsonObj.getString("result") == "OK") {
-                    parentFragmentManager.setFragmentResult("update_profil", Bundle())
-                    parentFragmentManager.popBackStack()
+                    finish()
                 }
             },
             { error ->
                 Log.e("apiresult", error.message.toString())
-                Toast.makeText(requireContext(), "Gagal menyimpan: ${error.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Gagal menyimpan: ${error.message}", Toast.LENGTH_SHORT).show()
             }
         ) {
             override fun getParams(): MutableMap<String, String> {
@@ -147,6 +136,4 @@ class EditProfileFragment : Fragment() {
 
         queue.add(stringRequest)
     }
-
-
 }

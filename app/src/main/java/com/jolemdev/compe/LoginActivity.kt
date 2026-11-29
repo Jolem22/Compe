@@ -1,10 +1,7 @@
 package com.jolemdev.compe
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.jolemdev.compe.databinding.ActivityLoginBinding
 
 import android.content.Intent
@@ -49,10 +46,10 @@ class LoginActivity : AppCompatActivity() {
                         val username = user.getString("username")
                         val nrp = user.getString("nrp")
                         // Pastikan key "photo_profile" sama persis dengan yang muncul di Logcat "apiresult"
-                        var photoUrl = user.optString("photo_profile", "")
+                        var photoUrl = user.getString("photo_profile")
 
                         // Jika di database cuma tersimpan nama file (misal "foto.jpg"), gabungkan dengan URL folder server:
-                        if (photoUrl.isNotEmpty() && !photoUrl.startsWith("http")) {
+                        if (photoUrl.isNotEmpty() && photoUrl != "null" && !photoUrl.startsWith("http")) {
                             photoUrl = "http://10.0.2.2/uas_nmp/$photoUrl" // sesuaikan folder gambarnya
                         }
 

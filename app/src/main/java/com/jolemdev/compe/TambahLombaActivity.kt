@@ -14,6 +14,7 @@ import com.jolemdev.compe.databinding.ActivityTambahLombaBinding
 import org.json.JSONObject
 import java.util.Calendar
 import java.util.Locale
+import java.text.SimpleDateFormat
 
 class TambahLombaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTambahLombaBinding
@@ -59,14 +60,10 @@ class TambahLombaActivity : AppCompatActivity() {
         val dialog = DatePickerDialog(
             this,
             { _, selectedYear, selectedMonth, selectedDay ->
-                val tanggalFormat = String.format(
-                    Locale.US,
-                    "%04d-%02d-%02d",
-                    selectedYear,
-                    selectedMonth + 1,
-                    selectedDay
-                )
-                targetEditText.setText(tanggalFormat)
+                val tanggalDipilih = Calendar.getInstance()
+                tanggalDipilih.set(selectedYear, selectedMonth, selectedDay)
+                val formatTanggal = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                targetEditText.setText(formatTanggal.format(tanggalDipilih.time))
             },
             tahun,
             bulan,

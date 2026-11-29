@@ -31,32 +31,16 @@ class ProfileFragment : Fragment() {
 
         userId = requireActivity().intent.getIntExtra("USER_ID", 1)
 
-        requireActivity().supportFragmentManager.setFragmentResultListener(
-            "update_profil",
-            viewLifecycleOwner
-        ) { _, _ ->
-            loadProfil()
-        }
-
-        loadProfil()
-
         binding.btnEditProfil.setOnClickListener {
-            val editFragment = EditProfileFragment()
-
-            val bundle = Bundle()
-            bundle.putInt("user_id", userId)
-            bundle.putString("nrp", binding.txtNrp.text.toString())
-            bundle.putString("username", binding.txtNama.text.toString())
-            bundle.putString("jurusan", binding.txtJurusan.text.toString())
-            bundle.putString("jenis_kelamin", binding.txtJenisKelamin.text.toString())
-            bundle.putString("email", binding.txtEmail.text.toString())
-            bundle.putString("photo_profile", currentPhotoUrl)
-            editFragment.arguments = bundle
-
-            requireActivity().supportFragmentManager.beginTransaction()
-                .replace(R.id.fragmentContainer, editFragment)
-                .addToBackStack(null)
-                .commit()
+            val intent = Intent(requireContext(), EditProfileActivity::class.java)
+            intent.putExtra("user_id", userId)
+            intent.putExtra("nrp", binding.txtNrp.text.toString())
+            intent.putExtra("username", binding.txtNama.text.toString())
+            intent.putExtra("jurusan", binding.txtJurusan.text.toString())
+            intent.putExtra("jenis_kelamin", binding.txtJenisKelamin.text.toString())
+            intent.putExtra("email", binding.txtEmail.text.toString())
+            intent.putExtra("photo_profile", currentPhotoUrl)
+            startActivity(intent)
         }
 
         binding.btnLogout.setOnClickListener {
@@ -64,6 +48,12 @@ class ProfileFragment : Fragment() {
             startActivity(intent)
             requireActivity().finish()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Dipanggil saat halaman tampil, termasuk setelah kembali dari Edit Profile
+        loadProfil()
     }
 
     private fun loadProfil() {
@@ -79,11 +69,15 @@ class ProfileFragment : Fragment() {
                     val data = jsonObj.getJSONObject("data")
                     binding.txtNrp.text = data.getString("nrp")
                     binding.txtNama.text = data.getString("username")
-                    binding.txtJurusan.text = data.optString("jurusan", "-").ifEmpty { "-" }
-                    binding.txtJenisKelamin.text = data.optString("jenis_kelamin", "-").ifEmpty { "-" }
+                    val jurusan = data.getString("jurusan")
+                    binding.txtJurusan.text = if (jurusan.isEmpty() || jurusan == "null") "-" else jurusan
+
+                    val jenisKelamin = data.getString("jenis_kelamin")
+                    binding.txtJenisKelamin.text = if (jenisKelamin.isEmpty() || jenisKelamin == "null") "-" else jenisKelamin
+
                     binding.txtEmail.text = data.getString("email")
 
-                    val rawPhoto = data.optString("photo_profile", "")
+                    val rawPhoto = data.getString("photo_profile")
                     currentPhotoUrl = if(rawPhoto.isNotEmpty() && rawPhoto != "null") rawPhoto else ""
 
                     val displayUrl = if(currentPhotoUrl.isNotEmpty() && !currentPhotoUrl.startsWith("http")) {
@@ -95,8 +89,6 @@ class ProfileFragment : Fragment() {
                     if(displayUrl.isNotEmpty()) {
                         Picasso.get()
                             .load(displayUrl)
-                            .placeholder(R.drawable.baseline_person_24)
-                            .error(R.drawable.baseline_person_24)
                             .into(binding.imgAvatar)
                     } else {
                         binding.imgAvatar.setImageResource(R.drawable.baseline_person_24)

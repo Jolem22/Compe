@@ -43,25 +43,34 @@ class MyEventAdapter(
             // Tampilkan Data ke Layout card_myevent.xml
             txtTitleMyEvent.text = item.title
             txtDescMyEvent.text = item.description
-            txtContactMyEvent.text = item.contact
+            txtContactMyEvent.text = "CP: ${item.contact}"
 
             // Tampilkan gambar dengan Picasso jika ada URL-nya
             if (item.imageUrl.isNotEmpty()) {
                 Picasso.get()
                     .load(item.imageUrl)
-                    .placeholder(R.drawable.ilpc)
                     .into(imgCardMyEvent)
+            } else {
+                imgCardMyEvent.setImageResource(R.drawable.ilpc)
             }
 
             // 1. Aksi Tombol EDIT
             btnEditMyEvent.setOnClickListener {
                 if (tipeTab == "LOMBA") {
                     val intent = Intent(context, EditLombaActivity::class.java)
-                    intent.putExtra("EVENT_ID", item.id) // Mengirim ID event ke Activity Edit
+                    intent.putExtra("lomba_id", item.id)
+                    intent.putExtra("nama_lomba", item.title)
+                    intent.putExtra("deskripsi", item.description)
+                    intent.putExtra("kontak_telp", item.contact)
+                    intent.putExtra("image_url", item.imageUrl)
                     context.startActivity(intent)
                 } else {
                     val intent = Intent(context, EditPanitiaActivity::class.java)
-                    intent.putExtra("EVENT_ID", item.id) // Mengirim ID event ke Activity Edit
+                    intent.putExtra("panitia_id", item.id)
+                    intent.putExtra("nama_acara", item.title)
+                    intent.putExtra("deskripsi", item.description)
+                    intent.putExtra("kontak_telp", item.contact)
+                    intent.putExtra("image_url", item.imageUrl)
                     context.startActivity(intent)
                 }
             }
