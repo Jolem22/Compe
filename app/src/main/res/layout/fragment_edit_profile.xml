@@ -71,7 +71,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Nama"
+                    android:text="Username / Nama"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
 
@@ -80,7 +80,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:hint="Masukkan nama lengkap"
+                    android:hint="Masukkan username atau nama"
                     android:inputType="textPersonName"
                     android:textSize="16sp"
                     tools:text="Han Christian Gunawan" />
@@ -147,7 +147,25 @@
                     android:hint="Masukkan email"
                     android:inputType="textEmailAddress"
                     android:textSize="16sp"
-                    tools:text="s160424041@student.ubaya.ac.id" />
+                    tools:text="demo@example.com" />
+
+                <TextView
+                    android:id="@+id/labelEditPhotoProfile"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="URL Foto Profil (Opsional)"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/txtEditPhotoProfile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:hint="https://..."
+                    android:inputType="textUri"
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/labelEditPassword"
