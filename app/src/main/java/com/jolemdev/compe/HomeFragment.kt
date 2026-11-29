@@ -1,18 +1,14 @@
 package com.jolemdev.compe
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.google.android.material.tabs.TabLayout
-import com.google.android.material.tabs.TabLayoutMediator
-import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.tabs.TabLayoutMediator
 import com.jolemdev.compe.databinding.FragmentHomeBinding
-import com.jolemdev.compe.databinding.FragmentHomeLombaBinding
 import com.squareup.picasso.Picasso
 
 class HomeFragment : Fragment() {
@@ -22,8 +18,7 @@ class HomeFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        // Inflate layout untuk fragment ini
+    ): View {
         binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -35,15 +30,25 @@ class HomeFragment : Fragment() {
 
         binding.btnProfile.setOnClickListener {
             val bottomNav = activity?.findViewById<BottomNavigationView>(R.id.bottomNav)
-            bottomNav?.selectedItemId = R.id.itemProfile // Sesuaikan ID menu Profile kamu
+            bottomNav?.selectedItemId = R.id.itemProfile
         }
 
-        // Buat adapter dan pasang ke ViewPager2
+        binding.fabAdd.setOnClickListener {
+            val userId = activity?.intent?.getIntExtra("USER_ID", 1) ?: 1
+            if (binding.homeViewPager.currentItem == 0) {
+                val intent = Intent(requireContext(), TambahLombaActivity::class.java)
+                intent.putExtra("USER_ID", userId)
+                startActivity(intent)
+            } else {
+                val intent = Intent(requireContext(), TambahPanitiaActivity::class.java)
+                intent.putExtra("USER_ID", userId)
+                startActivity(intent)
+            }
+        }
+
         val adapter = HomePagerAdapter(childFragmentManager, lifecycle)
         binding.homeViewPager.adapter = adapter
 
-        // Hubungkan TabLayout dengan ViewPager2 menggunakan TabLayoutMediator
-        // Saat tab diklik -> ViewPager geser, saat ViewPager digeser -> tab ikut berubah
         TabLayoutMediator(binding.homeTabLayout, binding.homeViewPager) { tab, position ->
             when (position) {
                 0 -> tab.text = "Lomba"
@@ -66,4 +71,6 @@ class HomeFragment : Fragment() {
                 .into(binding.imageViewProfile)
         }
     }
+
+
 }

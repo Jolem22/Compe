@@ -2,54 +2,47 @@ package com.jolemdev.compe
 
 import android.app.DatePickerDialog
 import android.os.Bundle
+import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.android.volley.Request
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
 import com.jolemdev.compe.databinding.ActivityTambahLombaBinding
+import org.json.JSONObject
 import java.util.Calendar
 import java.util.Locale
 
 class TambahLombaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTambahLombaBinding
+    private var userId: Int = 1
+    private val baseUrl = "http://10.0.2.2/uas_nmp"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         binding = ActivityTambahLombaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val daftarKategori = arrayOf(
-            "IT & Pemrograman",
-            "UI/UX & Desain",
-            "Bisnis & Kewirausahaan",
-            "Karya Tulis & Esai",
-            "Olahraga & E-Sport",
-            "Seni & Fotografi",
-            "Lainnya"
-        )
+        userId = intent.getIntExtra("USER_ID", 1)
 
+        val daftarTingkat = arrayOf("Internal", "Nasional", "Internasional")
         val adapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_item,
-            daftarKategori
+            daftarTingkat
         )
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spnKategoriLomba.adapter = adapter
+        binding.spnTingkatLomba.adapter = adapter
+        binding.spnTingkatLomba.setSelection(1)
 
         binding.txtDeadlineLomba.setOnClickListener {
             showDatePicker(binding.txtDeadlineLomba)
         }
 
-        binding.txtTanggalLomba.setOnClickListener {
-            showDatePicker(binding.txtTanggalLomba)
-        }
-
         binding.btnSimpanLomba.setOnClickListener {
-            validasiInput()
+            simpanLomba()
         }
 
         binding.btnBatalLomba.setOnClickListener {
@@ -82,21 +75,65 @@ class TambahLombaActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    private fun validasiInput() {
-        val namaLomba = binding.txtNamaLomba.text.toString().trim()
+    private fun simpanLomba() {
+        val judul = binding.txtJudulLomba.text.toString().trim()
+        val tingkat = binding.spnTingkatLomba.selectedItem.toString()
+        val deskripsi = binding.txtDeskripsiLomba.text.toString().trim()
+        val isBerkelompok = if (binding.cbBerkelompok.isChecked) "1" else "0"
         val deadline = binding.txtDeadlineLomba.text.toString().trim()
-        val tanggalLomba = binding.txtTanggalLomba.text.toString().trim()
+        val linkSumber = binding.txtLinkSumberLomba.text.toString().trim()
+        val linkPendaftaran = binding.txtLinkPendaftaranLomba.text.toString().trim()
+        val kontakTelp = binding.txtKontakTelpLomba.text.toString().trim()
+        val kontakEmail = binding.txtKontakEmailLomba.text.toString().trim()
+        val imageUrl = binding.txtImageUrlLomba.text.toString().trim()
 
-        if (namaLomba.isEmpty() || deadline.isEmpty() || tanggalLomba.isEmpty()) {
+        if(judul.isEmpty() || deadline.isEmpty()) {
             Toast.makeText(
                 this,
-                "Nama lomba, deadline, dan tanggal pelaksanaan wajib diisi",
+                "Judul lomba dan deadline pendaftaran wajib diisi",
                 Toast.LENGTH_SHORT
             ).show()
             return
         }
 
-        Toast.makeText(this, "Form valid, siap disambungkan ke PHP", Toast.LENGTH_SHORT).show()
+        val url = "$baseUrl/tambah_lomba.php"
+        val queue = Volley.newRequestQueue(this)
+
+        val stringRequest = object : StringRequest(
+            Request.Method.POST, url,
+            { response ->
+                Log.d("apiresult", response)
+                val jsonObj = JSONObject(response)
+                Toast.makeText(this, jsonObj.getString("message"), Toast.LENGTH_SHORT).show()
+                if(jsonObj.getString("result") == "OK") {
+                    setResult(RESULT_OK)
+                    finish()
+                }
+            },
+            { error ->
+                Log.e("apiresult", error.message.toString())
+                Toast.makeText(this, "Gagal menyimpan: ${error.message}", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = HashMap<String, String>()
+                params["judul"] = judul
+                params["tingkat"] = tingkat
+                params["deskripsi"] = deskripsi
+                params["is_berkelompok"] = isBerkelompok
+                params["deadline"] = deadline
+                params["link_sumber"] = linkSumber
+                params["link_pendaftaran"] = linkPendaftaran
+                params["kontak_telp"] = kontakTelp
+                params["kontak_email"] = kontakEmail
+                params["image_url"] = imageUrl
+                params["user_id"] = userId.toString()
+                return params
+            }
+        }
+
+        queue.add(stringRequest)
     }
+
 
 }

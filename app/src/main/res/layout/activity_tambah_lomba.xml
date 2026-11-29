@@ -46,12 +46,12 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nama Lomba *"
+                    android:text="Judul Lomba *"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
 
                 <EditText
-                    android:id="@+id/txtNamaLomba"
+                    android:id="@+id/txtJudulLomba"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
@@ -63,12 +63,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Kategori Lomba"
+                    android:text="Tingkat Lomba"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
 
                 <Spinner
-                    android:id="@+id/spnKategoriLomba"
+                    android:id="@+id/spnTingkatLomba"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="4dp" />
@@ -123,36 +123,34 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Tanggal Pelaksanaan Lomba *"
+                    android:text="Link Sumber Informasi"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
 
                 <EditText
-                    android:id="@+id/txtTanggalLomba"
+                    android:id="@+id/txtLinkSumberLomba"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:clickable="true"
-                    android:focusable="false"
-                    android:hint="Pilih tanggal lomba berlangsung"
-                    android:inputType="none"
+                    android:hint="https://..."
+                    android:inputType="textUri"
                     android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Biaya Pendaftaran (Rp)"
+                    android:text="Link Pendaftaran (Google Form / Web)"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
 
                 <EditText
-                    android:id="@+id/txtBiayaLomba"
+                    android:id="@+id/txtLinkPendaftaranLomba"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:hint="0 jika gratis"
-                    android:inputType="number"
+                    android:hint="https://forms.gle/..."
+                    android:inputType="textUri"
                     android:textSize="16sp" />
 
                 <TextView
@@ -176,17 +174,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Link Pendaftaran (Google Form / Web)"
+                    android:text="Email Contact Person"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
 
                 <EditText
-                    android:id="@+id/txtLinkPendaftaranLomba"
+                    android:id="@+id/txtKontakEmailLomba"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:hint="https://forms.gle/..."
-                    android:inputType="textUri"
+                    android:hint="Mis: panitia@example.com"
+                    android:inputType="textEmailAddress"
                     android:textSize="16sp" />
 
                 <TextView
