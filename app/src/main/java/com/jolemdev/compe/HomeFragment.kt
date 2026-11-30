@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
-import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.tabs.TabLayout
 import com.jolemdev.compe.databinding.FragmentHomeBinding
 import com.squareup.picasso.Picasso
@@ -35,11 +34,6 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         loadUserHeader()
-
-        binding.btnProfile.setOnClickListener {
-            val bottomNav = activity?.findViewById<BottomNavigationView>(R.id.bottomNav)
-            bottomNav?.selectedItemId = R.id.itemProfile
-        }
 
         binding.rvHomeEvents.layoutManager = LinearLayoutManager(activity)
 
