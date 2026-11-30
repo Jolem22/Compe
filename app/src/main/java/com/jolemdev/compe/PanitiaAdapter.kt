@@ -1,10 +1,8 @@
 package com.jolemdev.compe
 
 import android.content.Intent
-import android.net.Uri
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.jolemdev.compe.databinding.CardPanitiaBinding
 import com.squareup.picasso.Picasso
@@ -33,14 +31,10 @@ class PanitiaAdapter(val panitiaList: ArrayList<Panitia>) : RecyclerView.Adapter
             Picasso.get().load(url).into(holder.binding.imageCardPanitia)
         }
 
-        holder.binding.btnJoinPanitia.setOnClickListener {
-            val link = panitiaList[position].link_pendaftaran
-            if (link.isNotEmpty()) {
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(link))
-                it.context.startActivity(intent)
-            } else {
-                Toast.makeText(it.context, "Link pendaftaran belum tersedia", Toast.LENGTH_SHORT).show()
-            }
+        holder.binding.btnDetailsPanitia.setOnClickListener {
+            val intent = Intent(it.context, DetailPanitiaActivity::class.java)
+            intent.putExtra(DetailPanitiaActivity.EXTRA_PANITIA, panitiaList[position])
+            it.context.startActivity(intent)
         }
     }
 

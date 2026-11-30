@@ -1,5 +1,7 @@
 package com.jolemdev.compe
 
+import java.io.Serializable
+
 data class Panitia(
     val id: Int,
     val nama_acara: String,
@@ -10,4 +12,4 @@ data class Panitia(
     val kontak_telp: String,
     val link_pendaftaran: String,
     val image_url: String
-)
+) : Serializable

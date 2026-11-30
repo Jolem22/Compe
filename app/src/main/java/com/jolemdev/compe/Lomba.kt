@@ -1,5 +1,7 @@
 package com.jolemdev.compe
 
+import java.io.Serializable
+
 data class Lomba(
     val id: Int,
     val judul: String,
@@ -12,4 +14,4 @@ data class Lomba(
     val kontak_telp: String,
     val kontak_email: String,
     val image_url: String
-)
+) : Serializable

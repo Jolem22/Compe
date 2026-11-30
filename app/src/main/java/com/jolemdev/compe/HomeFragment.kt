@@ -93,15 +93,15 @@ class HomeFragment : Fragment() {
                                 Lomba(
                                     id = item.getInt("id"),
                                     judul = item.getString("judul"),
-                                    tingkat = item.optString("tingkat", ""),
+                                    tingkat = item.getString("tingkat"),
                                     deskripsi = item.getString("deskripsi"),
-                                    is_berkelompok = item.optInt("is_berkelompok", 0),
-                                    deadline = item.optString("deadline", ""),
-                                    link_sumber = item.optString("link_sumber", ""),
-                                    link_pendaftaran = item.optString("link_pendaftaran", ""),
+                                    is_berkelompok = item.getInt("is_berkelompok"),
+                                    deadline = item.getString("deadline"),
+                                    link_sumber = item.getString("link_sumber"),
+                                    link_pendaftaran = item.getString("link_pendaftaran"),
                                     kontak_telp = item.getString("kontak_telp"),
-                                    kontak_email = item.optString("kontak_email", ""),
-                                    image_url = item.optString("image_url", "")
+                                    kontak_email = item.getString("kontak_email"),
+                                    image_url = item.getString("image_url")
                                 )
                             )
                         }
@@ -144,12 +144,12 @@ class HomeFragment : Fragment() {
                                     id = item.getInt("id"),
                                     nama_acara = item.getString("nama_acara"),
                                     deskripsi = item.getString("deskripsi"),
-                                    deadline = item.optString("deadline", ""),
-                                    tanggal_acara = item.optString("tanggal_acara", ""),
-                                    lokasi = item.optString("lokasi", ""),
+                                    deadline = item.getString("deadline"),
+                                    tanggal_acara = item.getString("tanggal_acara"),
+                                    lokasi = item.getString("lokasi"),
                                     kontak_telp = item.getString("kontak_telp"),
-                                    link_pendaftaran = item.optString("link_pendaftaran", ""),
-                                    image_url = item.optString("image_url", "")
+                                    link_pendaftaran = item.getString("link_pendaftaran"),
+                                    image_url = item.getString("image_url")
                                 )
                             )
                         }
@@ -179,7 +179,7 @@ class HomeFragment : Fragment() {
         binding.txtUsername.text = username
         binding.txtNRP.text = nrp
 
-        if (!photoUrl.isNullOrEmpty()) {
+        if (photoUrl != null && photoUrl.isNotEmpty()) {
             Picasso.get()
                 .load(photoUrl)
                 .into(binding.imageViewProfile)

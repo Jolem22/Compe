@@ -1,10 +1,8 @@
 package com.jolemdev.compe
 
 import android.content.Intent
-import android.net.Uri
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.jolemdev.compe.databinding.CardLombaBinding
 import com.squareup.picasso.Picasso
@@ -33,14 +31,10 @@ class LombaAdapter(val lombaList: ArrayList<Lomba>) : RecyclerView.Adapter<Lomba
             Picasso.get().load(url).into(holder.binding.imageCardLomba)
         }
 
-        holder.binding.btnJoinLomba.setOnClickListener {
-            val link = lombaList[position].link_pendaftaran
-            if (link.isNotEmpty()) {
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(link))
-                it.context.startActivity(intent)
-            } else {
-                Toast.makeText(it.context, "Link pendaftaran belum tersedia", Toast.LENGTH_SHORT).show()
-            }
+        holder.binding.btnDetailsLomba.setOnClickListener {
+            val intent = Intent(it.context, DetailLombaActivity::class.java)
+            intent.putExtra(DetailLombaActivity.EXTRA_LOMBA, lombaList[position])
+            it.context.startActivity(intent)
         }
     }
 
