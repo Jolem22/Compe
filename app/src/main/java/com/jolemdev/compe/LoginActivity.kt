@@ -20,8 +20,6 @@ class LoginActivity : AppCompatActivity() {
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Gunakan AI Gemini 3.6 Flash
-        // Tombol untuk membuka RegisterActivity
         binding.btnRegister.setOnClickListener {
             val intent = Intent(this, RegisterActivity::class.java)
             startActivity(intent)
@@ -45,17 +43,10 @@ class LoginActivity : AppCompatActivity() {
                         val userId = user.getInt("id")
                         val username = user.getString("username")
                         val nrp = user.getString("nrp")
-                        // Pastikan key "photo_profile" sama persis dengan yang muncul di Logcat "apiresult"
-                        var photoUrl = user.getString("photo_profile")
-
-                        // Jika di database cuma tersimpan nama file (misal "foto.jpg"), gabungkan dengan URL folder server:
-                        if (photoUrl.isNotEmpty() && photoUrl != "null" && !photoUrl.startsWith("http")) {
-                            photoUrl = "http://10.0.2.2/uas_nmp/$photoUrl" // sesuaikan folder gambarnya
-                        }
+                        val photoUrl = user.getString("photo_profile")
 
                         Toast.makeText(this, "Login Berhasil!", Toast.LENGTH_SHORT).show()
 
-                        // Kirim data ke MainActivity pakai Intent (Materi Week 12)
                         val intent = Intent(this, MainActivity::class.java)
                         intent.putExtra("USER_ID", userId)
                         intent.putExtra("USERNAME", username)

@@ -49,10 +49,10 @@ class EditProfileActivity : AppCompatActivity() {
 
         val photoUrl = intent.getStringExtra("photo_profile") ?: ""
         binding.txtEditPhotoProfile.setText(photoUrl)
+
         if (photoUrl.isNotEmpty()) {
-            val fullUrl = if (!photoUrl.startsWith("http")) "$baseUrl/$photoUrl" else photoUrl
             Picasso.get()
-                .load(fullUrl)
+                .load(photoUrl)
                 .into(binding.imgEditAvatar)
         }
 

@@ -19,7 +19,6 @@ class RegisterActivity : AppCompatActivity() {
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Gunakan AI Gemini 3.6 Flash
         binding.rdoLakiReg.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) binding.rdoPerempuanReg.isChecked = false
         }

@@ -77,18 +77,11 @@ class ProfileFragment : Fragment() {
 
                     binding.txtEmail.text = data.getString("email")
 
-                    val rawPhoto = data.getString("photo_profile")
-                    currentPhotoUrl = if(rawPhoto.isNotEmpty() && rawPhoto != "null") rawPhoto else ""
+                    currentPhotoUrl = data.getString("photo_profile")
 
-                    val displayUrl = if(currentPhotoUrl.isNotEmpty() && !currentPhotoUrl.startsWith("http")) {
-                        "$baseUrl/$currentPhotoUrl"
-                    } else {
-                        currentPhotoUrl
-                    }
-
-                    if(displayUrl.isNotEmpty()) {
+                    if (currentPhotoUrl.isNotEmpty()) {
                         Picasso.get()
-                            .load(displayUrl)
+                            .load(currentPhotoUrl)
                             .into(binding.imgAvatar)
                     } else {
                         binding.imgAvatar.setImageResource(R.drawable.baseline_person_24)

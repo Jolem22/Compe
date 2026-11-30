@@ -37,8 +37,8 @@ class HomeFragment : Fragment() {
         loadUserHeader()
 
         binding.btnProfile.setOnClickListener {
-            val bottomNav = activity?.findViewById<BottomNavigationView>(R.id.bottomNav)
-            bottomNav?.selectedItemId = R.id.itemProfile
+            val bottomNav = requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav)
+            bottomNav.selectedItemId = R.id.itemProfile
         }
 
         binding.rvHomeEvents.layoutManager = LinearLayoutManager(requireContext())
