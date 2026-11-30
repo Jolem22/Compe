@@ -22,10 +22,7 @@ class HomeFragment : Fragment() {
     private lateinit var binding: FragmentHomeBinding
     private var selectedTabPosition: Int = 0
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -33,12 +30,9 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        loadUserHeader()
+        selectedTabPosition = 0
 
         binding.rvHomeEvents.layoutManager = LinearLayoutManager(activity)
-
-        // Default muat data Lomba (Tab index 0)
-        loadDataLomba()
 
         binding.homeTabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
@@ -55,7 +49,7 @@ class HomeFragment : Fragment() {
 
         binding.fabAdd.setOnClickListener {
             val userId = activity?.intent?.getIntExtra("USER_ID", 1) ?: 1
-            if (selectedTabPosition == 0) {
+            if(selectedTabPosition == 0) {
                 val intent = Intent(activity, TambahLombaActivity::class.java)
                 intent.putExtra("USER_ID", userId)
                 startActivity(intent)
@@ -64,6 +58,17 @@ class HomeFragment : Fragment() {
                 intent.putExtra("USER_ID", userId)
                 startActivity(intent)
             }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Muat data terbaru setiap kali halaman Home tampil
+        loadUserHeader()
+        if(selectedTabPosition == 0) {
+            loadDataLomba()
+        } else {
+            loadDataPanitia()
         }
     }
 
@@ -77,11 +82,11 @@ class HomeFragment : Fragment() {
                 Log.d("apiresult", response)
                 try {
                     val obj = JSONObject(response)
-                    if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
+                    if(obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
                         val dataArray = obj.getJSONArray("data")
                         val listLomba = ArrayList<Lomba>()
 
-                        for (i in 0 until dataArray.length()) {
+                        for(i in 0 until dataArray.length()) {
                             val item = dataArray.getJSONObject(i)
                             listLomba.add(
                                 Lomba(
@@ -127,7 +132,7 @@ class HomeFragment : Fragment() {
                 Log.d("apiresult", response)
                 try {
                     val obj = JSONObject(response)
-                    if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
+                    if(obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
                         val dataArray = obj.getJSONArray("data")
                         val listPanitia = ArrayList<Panitia>()
 
@@ -166,17 +171,33 @@ class HomeFragment : Fragment() {
     }
 
     private fun loadUserHeader() {
-        val username = activity?.intent?.getStringExtra("USERNAME")
-        val nrp = activity?.intent?.getStringExtra("NRP")
-        val photoUrl = activity?.intent?.getStringExtra("PHOTO")
+        val userId = activity?.intent?.getIntExtra("USER_ID", 1) ?: 1
+        val q = Volley.newRequestQueue(activity)
+        val url = "http://10.0.2.2/uas_nmp/get_profil.php?id=$userId"
 
-        binding.txtUsername.text = username
-        binding.txtNRP.text = nrp
+        val stringRequest = StringRequest(
+            Request.Method.GET, url,
+            { response ->
+                Log.d("apiresult", response)
+                val obj = JSONObject(response)
+                if(obj.getString("result") == "OK") {
+                    val data = obj.getJSONObject("data")
+                    binding.txtUsername.text = data.getString("username")
+                    binding.txtNRP.text = data.getString("nrp")
 
-        if (photoUrl != null && photoUrl.isNotEmpty()) {
-            Picasso.get()
-                .load(photoUrl)
-                .into(binding.imageViewProfile)
-        }
+                    val photoUrl = data.getString("photo_profile")
+                    if(photoUrl.isNotEmpty()) {
+                        Picasso.get().load(photoUrl).into(binding.imageViewProfile)
+                    } else {
+                        binding.imageViewProfile.setImageResource(R.drawable.baseline_person_24)
+                    }
+                }
+            },
+            { error ->
+                Log.e("apiresult", error.message.toString())
+            }
+        )
+        q.add(stringRequest)
     }
+
 }
