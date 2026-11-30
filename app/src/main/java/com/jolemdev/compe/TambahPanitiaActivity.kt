@@ -2,21 +2,30 @@ package com.jolemdev.compe
 
 import android.app.DatePickerDialog
 import android.os.Bundle
+import android.util.Log
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.android.volley.Request
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
 import com.jolemdev.compe.databinding.ActivityTambahPanitiaBinding
+import org.json.JSONObject
+import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
-import java.text.SimpleDateFormat
 
 class TambahPanitiaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTambahPanitiaBinding
+    private var userId: Int = 1
+    private val baseUrl="http://10.0.2.2/uas_nmp"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityTambahPanitiaBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        userId=intent.getIntExtra("USER_ID", 1)
 
         binding.txtDeadline.setOnClickListener {
             showDatePicker(binding.txtDeadline)
@@ -27,7 +36,7 @@ class TambahPanitiaActivity : AppCompatActivity() {
         }
 
         binding.btnSimpanPanitia.setOnClickListener {
-            validasiInput()
+            simpanPanitia()
         }
 
         binding.btnBatalPanitia.setOnClickListener {
@@ -56,12 +65,17 @@ class TambahPanitiaActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    private fun validasiInput() {
+    private fun simpanPanitia() {
         val namaAcara = binding.txtNamaAcara.text.toString().trim()
+        val deskripsi = binding.txtDeskripsi.text.toString().trim()
         val deadline = binding.txtDeadline.text.toString().trim()
         val tanggalAcara = binding.txtTanggalAcara.text.toString().trim()
+        val lokasi = binding.txtLokasi.text.toString().trim()
+        val kontakTelp = binding.txtKontakTelp.text.toString().trim()
+        val linkPendaftaran = binding.txtLinkPendaftaran.text.toString().trim()
+        val imageUrl = binding.txtImageUrl.text.toString().trim()
 
-        if (namaAcara.isEmpty() || deadline.isEmpty() || tanggalAcara.isEmpty()) {
+        if(namaAcara.isEmpty() || deadline.isEmpty() || tanggalAcara.isEmpty()) {
             Toast.makeText(
                 this,
                 "Nama acara, deadline, dan tanggal acara wajib diisi",
@@ -70,10 +84,46 @@ class TambahPanitiaActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(this, "Form valid, siap disambungkan ke PHP", Toast.LENGTH_SHORT).show()
+        val url = "$baseUrl/tambah_panitia.php"
+        val queue = Volley.newRequestQueue(this)
+
+        val stringRequest = object : StringRequest(
+            Request.Method.POST, url,
+            { response ->
+                Log.d("apiresult", response)
+                try {
+                    val jsonObj = JSONObject(response)
+                    Toast.makeText(this, jsonObj.getString("message"), Toast.LENGTH_SHORT).show()
+                    if(jsonObj.getString("result") == "OK") {
+                        setResult(RESULT_OK)
+                        finish()
+                    }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(this, "Format respons server tidak valid", Toast.LENGTH_SHORT).show()
+                }
+            },
+            { error ->
+                Log.e("apiresult", error.message.toString())
+                Toast.makeText(this, "Gagal menyimpan: ${error.message}", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = HashMap<String, String>()
+                params["nama_acara"] = namaAcara
+                params["deskripsi"] = deskripsi
+                params["deadline"] = deadline
+                params["tanggal_acara"] = tanggalAcara
+                params["lokasi"] = lokasi
+                params["kontak_telp"] = kontakTelp
+                params["link_pendaftaran"] = linkPendaftaran
+                params["image_url"] = imageUrl
+                params["user_id"] = userId.toString()
+                return params
+            }
+        }
+
+        queue.add(stringRequest)
     }
-
-
-
 
 }
