@@ -37,11 +37,11 @@ class HomeFragment : Fragment() {
         loadUserHeader()
 
         binding.btnProfile.setOnClickListener {
-            val bottomNav = requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav)
-            bottomNav.selectedItemId = R.id.itemProfile
+            val bottomNav = activity?.findViewById<BottomNavigationView>(R.id.bottomNav)
+            bottomNav?.selectedItemId = R.id.itemProfile
         }
 
-        binding.rvHomeEvents.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvHomeEvents.layoutManager = LinearLayoutManager(activity)
 
         // Default muat data Lomba (Tab index 0)
         loadDataLomba()
@@ -62,11 +62,11 @@ class HomeFragment : Fragment() {
         binding.fabAdd.setOnClickListener {
             val userId = activity?.intent?.getIntExtra("USER_ID", 1) ?: 1
             if (selectedTabPosition == 0) {
-                val intent = Intent(requireContext(), TambahLombaActivity::class.java)
+                val intent = Intent(activity, TambahLombaActivity::class.java)
                 intent.putExtra("USER_ID", userId)
                 startActivity(intent)
             } else {
-                val intent = Intent(requireContext(), TambahPanitiaActivity::class.java)
+                val intent = Intent(activity, TambahPanitiaActivity::class.java)
                 intent.putExtra("USER_ID", userId)
                 startActivity(intent)
             }
@@ -74,7 +74,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun loadDataLomba() {
-        val q = Volley.newRequestQueue(requireContext())
+        val q = Volley.newRequestQueue(activity)
         val url = "http://10.0.2.2/uas_nmp/get_lomba.php"
 
         val stringRequest = StringRequest(
@@ -85,40 +85,46 @@ class HomeFragment : Fragment() {
                     val obj = JSONObject(response)
                     if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
                         val dataArray = obj.getJSONArray("data")
-                        val listLomba = ArrayList<EventItem>()
+                        val listLomba = ArrayList<Lomba>()
 
                         for (i in 0 until dataArray.length()) {
                             val item = dataArray.getJSONObject(i)
                             listLomba.add(
-                                EventItem(
+                                Lomba(
                                     id = item.getInt("id"),
-                                    title = item.getString("judul"),
-                                    description = item.getString("deskripsi"),
-                                    contact = item.getString("kontak_telp"),
-                                    imageUrl = item.getString("image_url")
+                                    judul = item.getString("judul"),
+                                    tingkat = item.optString("tingkat", ""),
+                                    deskripsi = item.getString("deskripsi"),
+                                    is_berkelompok = item.optInt("is_berkelompok", 0),
+                                    deadline = item.optString("deadline", ""),
+                                    link_sumber = item.optString("link_sumber", ""),
+                                    link_pendaftaran = item.optString("link_pendaftaran", ""),
+                                    kontak_telp = item.getString("kontak_telp"),
+                                    kontak_email = item.optString("kontak_email", ""),
+                                    image_url = item.optString("image_url", "")
                                 )
                             )
                         }
-                        binding.rvHomeEvents.adapter = HomeEventAdapter(listLomba)
+                        binding.rvHomeEvents.adapter = LombaAdapter(listLomba)
                     } else {
-                        binding.rvHomeEvents.adapter = HomeEventAdapter(ArrayList())
+                        binding.rvHomeEvents.adapter = LombaAdapter(ArrayList())
                     }
                 } catch (e: Exception) {
                     Log.e("apiresult", e.message.toString())
-                    binding.rvHomeEvents.adapter = HomeEventAdapter(ArrayList())
+                    binding.rvHomeEvents.adapter = LombaAdapter(ArrayList())
                 }
             },
             { error ->
                 Log.e("apiresult", error.message.toString())
-                Toast.makeText(requireContext(), "Gagal koneksi ke server", Toast.LENGTH_SHORT).show()
-                binding.rvHomeEvents.adapter = HomeEventAdapter(ArrayList())
+                Toast.makeText(activity, "Gagal koneksi ke server", Toast.LENGTH_SHORT).show()
+                binding.rvHomeEvents.adapter = LombaAdapter(ArrayList())
             }
         )
         q.add(stringRequest)
     }
 
     private fun loadDataPanitia() {
-        val q = Volley.newRequestQueue(requireContext())
+        val q = Volley.newRequestQueue(activity)
         val url = "http://10.0.2.2/uas_nmp/get_panitia.php"
 
         val stringRequest = StringRequest(
@@ -129,33 +135,37 @@ class HomeFragment : Fragment() {
                     val obj = JSONObject(response)
                     if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
                         val dataArray = obj.getJSONArray("data")
-                        val listPanitia = ArrayList<EventItem>()
+                        val listPanitia = ArrayList<Panitia>()
 
                         for (i in 0 until dataArray.length()) {
                             val item = dataArray.getJSONObject(i)
                             listPanitia.add(
-                                EventItem(
+                                Panitia(
                                     id = item.getInt("id"),
-                                    title = item.getString("nama_acara"),
-                                    description = item.getString("deskripsi"),
-                                    contact = item.getString("kontak_telp"),
-                                    imageUrl = item.getString("image_url")
+                                    nama_acara = item.getString("nama_acara"),
+                                    deskripsi = item.getString("deskripsi"),
+                                    deadline = item.optString("deadline", ""),
+                                    tanggal_acara = item.optString("tanggal_acara", ""),
+                                    lokasi = item.optString("lokasi", ""),
+                                    kontak_telp = item.getString("kontak_telp"),
+                                    link_pendaftaran = item.optString("link_pendaftaran", ""),
+                                    image_url = item.optString("image_url", "")
                                 )
                             )
                         }
-                        binding.rvHomeEvents.adapter = HomeEventAdapter(listPanitia)
+                        binding.rvHomeEvents.adapter = PanitiaAdapter(listPanitia)
                     } else {
-                        binding.rvHomeEvents.adapter = HomeEventAdapter(ArrayList())
+                        binding.rvHomeEvents.adapter = PanitiaAdapter(ArrayList())
                     }
                 } catch (e: Exception) {
                     Log.e("apiresult", e.message.toString())
-                    binding.rvHomeEvents.adapter = HomeEventAdapter(ArrayList())
+                    binding.rvHomeEvents.adapter = PanitiaAdapter(ArrayList())
                 }
             },
             { error ->
                 Log.e("apiresult", error.message.toString())
-                Toast.makeText(requireContext(), "Gagal koneksi ke server", Toast.LENGTH_SHORT).show()
-                binding.rvHomeEvents.adapter = HomeEventAdapter(ArrayList())
+                Toast.makeText(activity, "Gagal koneksi ke server", Toast.LENGTH_SHORT).show()
+                binding.rvHomeEvents.adapter = PanitiaAdapter(ArrayList())
             }
         )
         q.add(stringRequest)
@@ -169,12 +179,10 @@ class HomeFragment : Fragment() {
         binding.txtUsername.text = username
         binding.txtNRP.text = nrp
 
-        if (photoUrl != null && photoUrl.isNotEmpty()) {
+        if (!photoUrl.isNullOrEmpty()) {
             Picasso.get()
                 .load(photoUrl)
                 .into(binding.imageViewProfile)
         }
     }
-
-
 }
