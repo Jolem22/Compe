@@ -2,18 +2,24 @@ package com.jolemdev.compe
 
 import android.app.DatePickerDialog
 import android.os.Bundle
+import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.android.volley.Request
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
 import com.jolemdev.compe.databinding.ActivityEditLombaBinding
+import org.json.JSONObject
+import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
-import java.text.SimpleDateFormat
 
 class EditLombaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditLombaBinding
     private var lombaId: Int = -1
+    private val baseUrl = "http://10.0.2.2/uas_nmp"
 
     private val daftarKategori = arrayOf(
         "IT & Pemrograman",
@@ -38,6 +44,7 @@ class EditLombaActivity : AppCompatActivity() {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spnEditKategoriLomba.adapter = adapter
 
+        // Fill form data from Intent
         isiDataAwal()
 
         binding.txtEditDeadlineLomba.setOnClickListener {
@@ -48,10 +55,12 @@ class EditLombaActivity : AppCompatActivity() {
             showDatePicker(binding.txtEditTanggalLomba)
         }
 
+        // Tombol Simpan Perubahan
         binding.btnSimpanEditLomba.setOnClickListener {
-            validasiInput()
+            updateDataLomba()
         }
 
+        // Tombol Batal
         binding.btnBatalEditLomba.setOnClickListener {
             finish()
         }
@@ -99,21 +108,65 @@ class EditLombaActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    private fun validasiInput() {
+    private fun updateDataLomba() {
         val namaLomba = binding.txtEditNamaLomba.text.toString().trim()
+        val deskripsi = binding.txtEditDeskripsiLomba.text.toString().trim()
         val deadline = binding.txtEditDeadlineLomba.text.toString().trim()
         val tanggalLomba = binding.txtEditTanggalLomba.text.toString().trim()
+        val biaya = binding.txtEditBiayaLomba.text.toString().trim()
+        val kontakTelp = binding.txtEditKontakTelpLomba.text.toString().trim()
+        val linkPendaftaran = binding.txtEditLinkPendaftaranLomba.text.toString().trim()
+        val imageUrl = binding.txtEditImageUrlLomba.text.toString().trim()
+        val kategori = binding.spnEditKategoriLomba.selectedItem.toString()
+        val isBerkelompok = if (binding.cbEditBerkelompok.isChecked) "1" else "0"
 
-        if (namaLomba.isEmpty() || deadline.isEmpty() || tanggalLomba.isEmpty()) {
-            Toast.makeText(
-                this,
-                "Nama lomba, deadline, dan tanggal pelaksanaan wajib diisi",
-                Toast.LENGTH_SHORT
-            ).show()
+        if (namaLomba.isEmpty() || deadline.isEmpty()) {
+            Toast.makeText(this, "Nama lomba dan deadline wajib diisi", Toast.LENGTH_SHORT).show()
             return
         }
 
-        Toast.makeText(this, "Form edit lomba valid, siap disambungkan ke PHP", Toast.LENGTH_SHORT).show()
-    }
+        val url = "$baseUrl/update_lomba.php"
+        val queue = Volley.newRequestQueue(this)
 
+        val stringRequest = object : StringRequest(
+            Request.Method.POST, url,
+            { response ->
+                Log.d("apiresult", response)
+                try {
+                    val jsonObj = JSONObject(response)
+                    val result = jsonObj.getString("result")
+                    val message = jsonObj.getString("message")
+
+                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+                    if (result == "OK" || result == "SUCCESS") {
+                        finish() // Tutup activity setelah berhasil simpan
+                    }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                }
+            },
+            { error ->
+                Log.e("apiresult", error.message.toString())
+                Toast.makeText(this, "Gagal menyimpan perubahan: ${error.message}", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = HashMap<String, String>()
+                params["id"] = lombaId.toString()
+                params["nama_lomba"] = namaLomba
+                params["kategori"] = kategori
+                params["deskripsi"] = deskripsi
+                params["is_berkelompok"] = isBerkelompok
+                params["deadline"] = deadline
+                params["tanggal_lomba"] = tanggalLomba
+                params["biaya"] = biaya
+                params["kontak_telp"] = kontakTelp
+                params["link_pendaftaran"] = linkPendaftaran
+                params["image_url"] = imageUrl
+                return params
+            }
+        }
+
+        queue.add(stringRequest)
+    }
 }
