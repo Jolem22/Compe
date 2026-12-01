@@ -16,13 +16,13 @@ import org.json.JSONObject
 class DaftarEventActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDaftarEventBinding
     private var userId: Int = 1
+    private var currentTabPosition: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDaftarEventBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Activity pemanggil harus mengirim "USER_ID"
         userId = intent.getIntExtra("USER_ID", 1)
 
         // Tombol Kembali (Back)
@@ -32,21 +32,30 @@ class DaftarEventActivity : AppCompatActivity() {
         // Setup RecyclerView
         binding.rvDaftarEvent.layoutManager = LinearLayoutManager(this)
 
-        // Default muat data Lomba (Tab Index 0)
-        loadDataLomba()
-
-        // Listener perpindahan Tab Lomba vs Panitia
+        // Listener perpindahan Tab
         binding.tlDaftarEvent.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
-                when (tab?.position) {
-                    0 -> loadDataLomba()
-                    1 -> loadDataPanitia()
-                }
+                currentTabPosition = tab?.position ?: 0
+                loadCurrentTabData()
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab?) {}
             override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Otomatis muat ulang data dari server setiap kali activity aktif kembali (misal setelah dari halaman Edit)
+        loadCurrentTabData()
+    }
+
+    private fun loadCurrentTabData() {
+        if (currentTabPosition == 0) {
+            loadDataLomba()
+        } else {
+            loadDataPanitia()
+        }
     }
 
     private fun loadDataLomba() {
@@ -59,26 +68,30 @@ class DaftarEventActivity : AppCompatActivity() {
                 Log.d("apiresult", response)
                 try {
                     val obj = JSONObject(response)
+                    val listLomba = ArrayList<LombaItem>()
+
                     if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
                         val dataArray = obj.getJSONArray("data")
-                        val listLomba = ArrayList<EventItem>()
-
                         for (i in 0 until dataArray.length()) {
                             val item = dataArray.getJSONObject(i)
                             listLomba.add(
-                                EventItem(
+                                LombaItem(
                                     id = item.getInt("id"),
-                                    title = item.getString("judul"),
-                                    description = item.getString("deskripsi"),
-                                    contact = item.getString("kontak_telp"),
-                                    imageUrl = item.getString("image_url")
+                                    judul = item.optString("judul", ""),
+                                    kategori = item.optString("kategori", ""),
+                                    deskripsi = item.optString("deskripsi", ""),
+                                    isBerkelompok = item.optInt("is_berkelompok", 0),
+                                    deadline = item.optString("deadline", ""),
+                                    tanggalLomba = item.optString("tanggal_lomba", ""),
+                                    biaya = item.optString("biaya", ""),
+                                    kontakTelp = item.optString("kontak_telp", ""),
+                                    linkPendaftaran = item.optString("link_pendaftaran", ""),
+                                    imageUrl = item.optString("image_url", "")
                                 )
                             )
                         }
-                        binding.rvDaftarEvent.adapter = MyEventAdapter(listLomba, "LOMBA")
-                    } else {
-                        binding.rvDaftarEvent.adapter = MyEventAdapter(ArrayList(), "LOMBA")
                     }
+                    binding.rvDaftarEvent.adapter = MyLombaAdapter(listLomba) { loadDataLomba() }
                 } catch (e: Exception) {
                     Log.e("apiresult", e.message.toString())
                 }
@@ -107,26 +120,28 @@ class DaftarEventActivity : AppCompatActivity() {
                 Log.d("apiresult", response)
                 try {
                     val obj = JSONObject(response)
+                    val listPanitia = ArrayList<PanitiaItem>()
+
                     if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
                         val dataArray = obj.getJSONArray("data")
-                        val listPanitia = ArrayList<EventItem>()
-
                         for (i in 0 until dataArray.length()) {
                             val item = dataArray.getJSONObject(i)
                             listPanitia.add(
-                                EventItem(
+                                PanitiaItem(
                                     id = item.getInt("id"),
-                                    title = item.getString("nama_acara"),
-                                    description = item.getString("deskripsi"),
-                                    contact = item.getString("kontak_telp"),
-                                    imageUrl = item.getString("image_url")
+                                    namaAcara = item.optString("nama_acara", ""),
+                                    deskripsi = item.optString("deskripsi", ""),
+                                    deadline = item.optString("deadline", ""),
+                                    tanggalAcara = item.optString("tanggal_acara", ""),
+                                    lokasi = item.optString("lokasi", ""),
+                                    kontakTelp = item.optString("kontak_telp", ""),
+                                    linkPendaftaran = item.optString("link_pendaftaran", ""),
+                                    imageUrl = item.optString("image_url", "")
                                 )
                             )
                         }
-                        binding.rvDaftarEvent.adapter = MyEventAdapter(listPanitia, "PANITIA")
-                    } else {
-                        binding.rvDaftarEvent.adapter = MyEventAdapter(ArrayList(), "PANITIA")
                     }
+                    binding.rvDaftarEvent.adapter = MyPanitiaAdapter(listPanitia) { loadDataPanitia() }
                 } catch (e: Exception) {
                     Log.e("apiresult", e.message.toString())
                 }
