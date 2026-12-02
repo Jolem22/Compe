@@ -15,13 +15,6 @@ import org.json.JSONObject
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
-
-    companion object {
-        const val USER_ID = "USER_ID"
-        const val USERNAME = "USERNAME"
-        const val NRP = "NRP"
-        const val PHOTO = "PHOTO"
-    }
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,9 +35,9 @@ class LoginActivity : AppCompatActivity() {
 
             val stringRequest = object : StringRequest(
                 Request.Method.POST, url,
-                Response.Listener<String> { response ->
-                    Log.d("apiresult", response)
-                    val obj = JSONObject(response)
+                Response.Listener<String> {
+                    Log.d("apiresult", it)
+                    val obj = JSONObject(it)
                     if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
                         val user = obj.getJSONObject("data")
 
@@ -56,10 +49,10 @@ class LoginActivity : AppCompatActivity() {
                         Toast.makeText(this, "Login Berhasil!", Toast.LENGTH_SHORT).show()
 
                         val intent = Intent(this, MainActivity::class.java)
-                        intent.putExtra(USER_ID, userId)
-                        intent.putExtra(USERNAME, username)
-                        intent.putExtra(NRP, nrp)
-                        intent.putExtra(PHOTO, photoUrl)
+                        intent.putExtra("USER_ID", userId)
+                        intent.putExtra("USERNAME", username)
+                        intent.putExtra("NRP", nrp)
+                        intent.putExtra("PHOTO", photoUrl)
                         startActivity(intent)
                         finish()
                     } else {
@@ -71,7 +64,7 @@ class LoginActivity : AppCompatActivity() {
                     Toast.makeText(this, "Gagal koneksi ke server", Toast.LENGTH_SHORT).show()
                 }
             ) {
-                override fun getParams(): Map<String, String> {
+                override fun getParams(): MutableMap<String, String> {
                     val params = HashMap<String, String>()
                     params["username"] = username
                     params["password"] = password

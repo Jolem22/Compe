@@ -29,12 +29,12 @@ class ProfileFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        userId = requireActivity().intent.getIntExtra(LoginActivity.USER_ID, 1)
+        userId = requireActivity().intent.getIntExtra("USER_ID", 1)
 
         // Menuju halaman Daftar Event (edit / hapus lomba dan panitia milik sendiri)
         binding.btnDaftarEvent.setOnClickListener {
             val intent = Intent(requireContext(), DaftarEventActivity::class.java)
-            intent.putExtra(LoginActivity.USER_ID, userId)
+            intent.putExtra("USER_ID", userId)
             startActivity(intent)
         }
 

@@ -40,9 +40,9 @@ class RegisterActivity : AppCompatActivity() {
 
             val stringRequest = object : StringRequest(
                 Request.Method.POST, url,
-                Response.Listener<String> { response ->
-                    Log.d("apiresult", response)
-                    val obj = JSONObject(response)
+                Response.Listener<String> {
+                    Log.d("apiresult", it)
+                    val obj = JSONObject(it)
                     if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
                         Toast.makeText(this, "Register Berhasil!", Toast.LENGTH_SHORT).show()
                         finish() // Kembali ke halaman Login
@@ -55,7 +55,7 @@ class RegisterActivity : AppCompatActivity() {
                     Toast.makeText(this, "Gagal koneksi ke server", Toast.LENGTH_SHORT).show()
                 }
             ) {
-                override fun getParams(): Map<String, String> {
+                override fun getParams(): MutableMap<String, String> {
                     val params = HashMap<String, String>()
                     params["username"] = username
                     params["password"] = password

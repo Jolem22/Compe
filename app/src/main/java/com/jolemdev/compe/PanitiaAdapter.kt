@@ -8,37 +8,33 @@ import com.jolemdev.compe.databinding.CardPanitiaBinding
 import com.squareup.picasso.Picasso
 
 class PanitiaAdapter(val panitiaList: ArrayList<Panitia>) : RecyclerView.Adapter<PanitiaAdapter.PanitiaViewHolder>() {
-    override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
-    ): PanitiaViewHolder {
-        val binding = CardPanitiaBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
-        )
+
+    class PanitiaViewHolder(val binding: CardPanitiaBinding) : RecyclerView.ViewHolder(binding.root)
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PanitiaViewHolder {
+        val binding = CardPanitiaBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return PanitiaViewHolder(binding)
     }
 
-    override fun onBindViewHolder(
-        holder: PanitiaViewHolder,
-        position: Int
-    ) {
-        holder.binding.txtTitlePanitia.text = panitiaList[position].nama_acara
-        holder.binding.txtDescPanitia.text = panitiaList[position].deskripsi
-        holder.binding.txtContactPanitia.text = "CP: " + panitiaList[position].kontak_telp
+    override fun onBindViewHolder(holder: PanitiaViewHolder, position: Int) {
+        val panitia = panitiaList[position]
 
-        if (panitiaList[position].image_url.isNotEmpty()) {
-            val url = panitiaList[position].image_url
-            Picasso.get().load(url).into(holder.binding.imageCardPanitia)
+        holder.binding.txtTitlePanitia.text = panitia.nama_acara
+        holder.binding.txtDescPanitia.text = panitia.deskripsi
+        holder.binding.txtContactPanitia.text = "CP: " + panitia.kontak_telp
+
+        if (panitia.image_url.isNotEmpty()) {
+            Picasso.get().load(panitia.image_url).into(holder.binding.imageCardPanitia)
         }
 
         holder.binding.btnDetailsPanitia.setOnClickListener {
             val intent = Intent(it.context, DetailPanitiaActivity::class.java)
-            intent.putExtra(DetailPanitiaActivity.EXTRA_PANITIA, panitiaList[position])
+            intent.putExtra("EXTRA_PANITIA", panitia)
             it.context.startActivity(intent)
         }
     }
 
-    override fun getItemCount() = panitiaList.size
-
-    class PanitiaViewHolder(val binding: CardPanitiaBinding) : RecyclerView.ViewHolder(binding.root)
+    override fun getItemCount(): Int {
+        return panitiaList.size
+    }
 }

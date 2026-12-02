@@ -21,38 +21,49 @@ class MyPanitiaAdapter(
     val onRefresh: () -> Unit
 ) : RecyclerView.Adapter<MyPanitiaAdapter.PanitiaViewHolder>() {
 
+    class PanitiaViewHolder(val binding: CardMypanitiaBinding) : RecyclerView.ViewHolder(binding.root)
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PanitiaViewHolder {
-        val binding = CardMypanitiaBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val binding = CardMypanitiaBinding.inflate(
+            LayoutInflater.from(parent.context), parent, false
+        )
         return PanitiaViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: PanitiaViewHolder, position: Int) {
-        val context = holder.itemView.context
-        val item = listPanitia[position]
+        holder.binding.txtTitleMyEventPanitia.text = listPanitia[position].nama_acara
+        holder.binding.txtDescMyEventPanitia.text = listPanitia[position].deskripsi
+        holder.binding.txtContactMyEventPanitia.text = "CP: " + listPanitia[position].kontak_telp
 
-        holder.binding.txtTitleMyEvent.text = item.nama_acara
-        holder.binding.txtDescMyEvent.text = item.deskripsi
-        holder.binding.txtContactMyEvent.text = "CP: " + item.kontak_telp
-
-        if (item.image_url.isNotEmpty()) {
-            Picasso.get().load(item.image_url).into(holder.binding.imgCardMyEvent)
+        if (listPanitia[position].image_url.isNotEmpty()) {
+            val url = listPanitia[position].image_url
+            Picasso.get().load(url).into(holder.binding.imgCardMyEventPanitia)
         }
 
-        holder.binding.btnEditMyEvent.setOnClickListener {
-            val intent = Intent(context, EditPanitiaActivity::class.java)
-            intent.putExtra(EditPanitiaActivity.EXTRA_PANITIA, item)
-            context.startActivity(intent)
+        holder.binding.btnEditMyEventPanitia.setOnClickListener {
+            val panitia = listPanitia[position]
+            val intent = Intent(it.context, EditPanitiaActivity::class.java)
+            intent.putExtra("id", panitia.id)
+            intent.putExtra("nama_acara", panitia.nama_acara)
+            intent.putExtra("deskripsi", panitia.deskripsi)
+            intent.putExtra("deadline", panitia.deadline)
+            intent.putExtra("tanggal_acara", panitia.tanggal_acara)
+            intent.putExtra("lokasi", panitia.lokasi)
+            intent.putExtra("kontak_telp", panitia.kontak_telp)
+            intent.putExtra("link_pendaftaran", panitia.link_pendaftaran)
+            intent.putExtra("image_url", panitia.image_url)
+            it.context.startActivity(intent)
         }
 
-        holder.binding.btnHapusMyEvent.setOnClickListener {
-            AlertDialog.Builder(context)
-                .setTitle("Hapus Kepanitiaan")
-                .setMessage("Apakah Anda yakin ingin menghapus '${item.nama_acara}'?")
-                .setPositiveButton("Ya") { _, _ ->
-                    deletePanitia(context, item.id)
-                }
-                .setNegativeButton("Batal", null)
-                .show()
+        holder.binding.btnHapusMyEventPanitia.setOnClickListener {
+            val dialog = AlertDialog.Builder(it.context)
+            dialog.setTitle("Hapus Kepanitiaan")
+            dialog.setMessage("Apakah Anda yakin ingin menghapus '${listPanitia[position].nama_acara}'?")
+            dialog.setPositiveButton("Ya") { _, _ ->
+                deletePanitia(it.context, listPanitia[position].id)
+            }
+            dialog.setNegativeButton("Batal", null)
+            dialog.show()
         }
     }
 
@@ -60,7 +71,7 @@ class MyPanitiaAdapter(
         val q = Volley.newRequestQueue(context)
         val url = "http://10.0.2.2/uas_nmp/delete_panitia.php"
 
-        val sr = object : StringRequest(
+        val stringRequest = object : StringRequest(
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
@@ -82,10 +93,8 @@ class MyPanitiaAdapter(
                 return params
             }
         }
-        q.add(sr)
+        q.add(stringRequest)
     }
 
     override fun getItemCount() = listPanitia.size
-
-    class PanitiaViewHolder(val binding: CardMypanitiaBinding) : RecyclerView.ViewHolder(binding.root)
 }

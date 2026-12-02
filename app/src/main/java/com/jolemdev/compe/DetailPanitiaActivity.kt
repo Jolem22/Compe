@@ -11,16 +11,12 @@ import com.squareup.picasso.Picasso
 class DetailPanitiaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailPanitiaBinding
 
-    companion object {
-        const val EXTRA_PANITIA = "EXTRA_PANITIA"
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDetailPanitiaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val panitia = intent.getSerializableExtra(EXTRA_PANITIA) as Panitia
+        val panitia = intent.getSerializableExtra("EXTRA_PANITIA") as Panitia
 
         if (panitia.image_url.isNotEmpty() && panitia.image_url != "null") {
             Picasso.get().load(panitia.image_url).into(binding.imgDetailPanitia)
@@ -43,7 +39,6 @@ class DetailPanitiaActivity : AppCompatActivity() {
         }
     }
 
-    // Teks kosong atau "null" ditampilkan sebagai "-"
     private fun tampil(teks: String): String {
         return if (teks.isEmpty() || teks == "null") "-" else teks
     }

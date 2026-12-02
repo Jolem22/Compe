@@ -18,18 +18,12 @@ import java.util.Locale
 
 class EditPanitiaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditPanitiaBinding
-    private lateinit var panitia: Panitia
-
-    companion object {
-        const val EXTRA_PANITIA = "EXTRA_PANITIA"
-    }
+    private var panitiaId: Int = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityEditPanitiaBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        panitia = intent.getSerializableExtra(EXTRA_PANITIA) as Panitia
 
         isiDataAwal()
 
@@ -51,14 +45,15 @@ class EditPanitiaActivity : AppCompatActivity() {
     }
 
     private fun isiDataAwal() {
-        binding.txtEditNamaAcara.setText(panitia.nama_acara)
-        binding.txtEditDeskripsi.setText(panitia.deskripsi)
-        binding.txtEditDeadline.setText(panitia.deadline)
-        binding.txtEditTanggalAcara.setText(panitia.tanggal_acara)
-        binding.txtEditLokasi.setText(panitia.lokasi)
-        binding.txtEditKontakTelp.setText(panitia.kontak_telp)
-        binding.txtEditLinkPendaftaran.setText(panitia.link_pendaftaran)
-        binding.txtEditImageUrl.setText(panitia.image_url)
+        panitiaId = intent.getIntExtra("id", -1)
+        binding.txtEditNamaAcara.setText(intent.getStringExtra("nama_acara") ?: "")
+        binding.txtEditDeskripsi.setText(intent.getStringExtra("deskripsi") ?: "")
+        binding.txtEditDeadline.setText(intent.getStringExtra("deadline") ?: "")
+        binding.txtEditTanggalAcara.setText(intent.getStringExtra("tanggal_acara") ?: "")
+        binding.txtEditLokasi.setText(intent.getStringExtra("lokasi") ?: "")
+        binding.txtEditKontakTelp.setText(intent.getStringExtra("kontak_telp") ?: "")
+        binding.txtEditLinkPendaftaran.setText(intent.getStringExtra("link_pendaftaran") ?: "")
+        binding.txtEditImageUrl.setText(intent.getStringExtra("image_url") ?: "")
     }
 
     private fun showDatePicker(targetEditText: EditText) {
@@ -117,7 +112,7 @@ class EditPanitiaActivity : AppCompatActivity() {
         ) {
             override fun getParams(): MutableMap<String, String> {
                 val params = HashMap<String, String>()
-                params["id"] = panitia.id.toString()
+                params["id"] = panitiaId.toString()
                 params["nama_acara"] = namaAcara
                 params["deskripsi"] = deskripsi
                 params["deadline"] = deadline

@@ -38,6 +38,8 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.rvHomeEvents.layoutManager = LinearLayoutManager(activity)
+
         binding.homeTabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 selectedTabPosition = tab?.position ?: 0
@@ -63,14 +65,14 @@ class HomeFragment : Fragment() {
         }
 
         binding.fabAdd.setOnClickListener {
-            val userId = requireActivity().intent.getIntExtra(LoginActivity.USER_ID, 1)
+            val userId = requireActivity().intent.getIntExtra("USER_ID", 1)
             if (selectedTabPosition == 0) {
                 val intent = Intent(activity, TambahLombaActivity::class.java)
-                intent.putExtra(LoginActivity.USER_ID, userId)
+                intent.putExtra("USER_ID", userId)
                 startActivity(intent)
             } else {
                 val intent = Intent(activity, TambahPanitiaActivity::class.java)
-                intent.putExtra(LoginActivity.USER_ID, userId)
+                intent.putExtra("USER_ID", userId)
                 startActivity(intent)
             }
         }
@@ -88,31 +90,13 @@ class HomeFragment : Fragment() {
         }
     }
 
-    fun updateListLomba() {
-        val lm = LinearLayoutManager(activity)
-        with(binding.rvHomeEvents) {
-            layoutManager = lm
-            setHasFixedSize(true)
-            adapter = LombaAdapter(lombas)
-        }
-    }
-
-    fun updateListPanitia() {
-        val lm = LinearLayoutManager(activity)
-        with(binding.rvHomeEvents) {
-            layoutManager = lm
-            setHasFixedSize(true)
-            adapter = PanitiaAdapter(panitias)
-        }
-    }
-
     private fun loadDataLomba(cari: String = "") {
         val q = Volley.newRequestQueue(requireContext())
         val url = "http://10.0.2.2/uas_nmp/get_lomba.php"
 
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
-            Response.Listener {
+            Response.Listener<String> {
                 Log.d("apiresult", it)
                 val obj = JSONObject(it)
                 if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
@@ -122,7 +106,7 @@ class HomeFragment : Fragment() {
                 } else {
                     lombas = ArrayList()
                 }
-                updateListLomba()
+                binding.rvHomeEvents.adapter = LombaAdapter(lombas)
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
@@ -144,7 +128,7 @@ class HomeFragment : Fragment() {
 
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
-            Response.Listener {
+            Response.Listener<String> {
                 Log.d("apiresult", it)
                 val obj = JSONObject(it)
                 if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
@@ -154,7 +138,7 @@ class HomeFragment : Fragment() {
                 } else {
                     panitias = ArrayList()
                 }
-                updateListPanitia()
+                binding.rvHomeEvents.adapter = PanitiaAdapter(panitias)
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
@@ -171,13 +155,13 @@ class HomeFragment : Fragment() {
     }
 
     private fun loadUserHeader() {
-        val userId = requireActivity().intent.getIntExtra(LoginActivity.USER_ID, 1)
+        val userId = requireActivity().intent.getIntExtra("USER_ID", 1)
         val q = Volley.newRequestQueue(requireContext())
         val url = "http://10.0.2.2/uas_nmp/get_profil.php"
 
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
-            Response.Listener {
+            Response.Listener<String> {
                 Log.d("apiresult", it)
                 val obj = JSONObject(it)
                 if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
@@ -206,4 +190,3 @@ class HomeFragment : Fragment() {
         q.add(stringRequest)
     }
 }
-

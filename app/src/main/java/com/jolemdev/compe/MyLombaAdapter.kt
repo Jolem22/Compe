@@ -21,38 +21,51 @@ class MyLombaAdapter(
     val onRefresh: () -> Unit
 ) : RecyclerView.Adapter<MyLombaAdapter.LombaViewHolder>() {
 
+    class LombaViewHolder(val binding: CardMyeventBinding) : RecyclerView.ViewHolder(binding.root)
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): LombaViewHolder {
-        val binding = CardMyeventBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val binding = CardMyeventBinding.inflate(
+            LayoutInflater.from(parent.context), parent, false
+        )
         return LombaViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: LombaViewHolder, position: Int) {
-        val context = holder.itemView.context
-        val item = listLomba[position]
+        holder.binding.txtTitleMyEventLomba.text = listLomba[position].judul
+        holder.binding.txtDescMyEventLomba.text = listLomba[position].deskripsi
+        holder.binding.txtContactMyEventLomba.text = "CP: " + listLomba[position].kontak_telp
 
-        holder.binding.txtTitleMyEvent.text = item.judul
-        holder.binding.txtDescMyEvent.text = item.deskripsi
-        holder.binding.txtContactMyEvent.text = "CP: " + item.kontak_telp
-
-        if (item.image_url.isNotEmpty()) {
-            Picasso.get().load(item.image_url).into(holder.binding.imgCardMyEvent)
+        if (listLomba[position].image_url.isNotEmpty()) {
+            val url = listLomba[position].image_url
+            Picasso.get().load(url).into(holder.binding.imgCardMyEventLomba)
         }
 
-        holder.binding.btnEditMyEvent.setOnClickListener {
-            val intent = Intent(context, EditLombaActivity::class.java)
-            intent.putExtra(EditLombaActivity.EXTRA_LOMBA, item)
-            context.startActivity(intent)
+        holder.binding.btnEditMyEventLomba.setOnClickListener {
+            val lomba = listLomba[position]
+            val intent = Intent(it.context, EditLombaActivity::class.java)
+            intent.putExtra("id", lomba.id)
+            intent.putExtra("judul", lomba.judul)
+            intent.putExtra("tingkat", lomba.tingkat)
+            intent.putExtra("deskripsi", lomba.deskripsi)
+            intent.putExtra("is_berkelompok", lomba.is_berkelompok)
+            intent.putExtra("deadline", lomba.deadline)
+            intent.putExtra("link_sumber", lomba.link_sumber)
+            intent.putExtra("link_pendaftaran", lomba.link_pendaftaran)
+            intent.putExtra("kontak_telp", lomba.kontak_telp)
+            intent.putExtra("kontak_email", lomba.kontak_email)
+            intent.putExtra("image_url", lomba.image_url)
+            it.context.startActivity(intent)
         }
 
-        holder.binding.btnHapusMyEvent.setOnClickListener {
-            AlertDialog.Builder(context)
-                .setTitle("Hapus Lomba")
-                .setMessage("Apakah Anda yakin ingin menghapus lomba '${item.judul}'?")
-                .setPositiveButton("Ya") { _, _ ->
-                    deleteLomba(context, item.id)
-                }
-                .setNegativeButton("Batal", null)
-                .show()
+        holder.binding.btnHapusMyEventLomba.setOnClickListener {
+            val dialog = AlertDialog.Builder(it.context)
+            dialog.setTitle("Hapus Lomba")
+            dialog.setMessage("Apakah Anda yakin ingin menghapus '${listLomba[position].judul}'?")
+            dialog.setPositiveButton("Ya") { _, _ ->
+                deleteLomba(it.context, listLomba[position].id)
+            }
+            dialog.setNegativeButton("Batal", null)
+            dialog.show()
         }
     }
 
@@ -60,7 +73,7 @@ class MyLombaAdapter(
         val q = Volley.newRequestQueue(context)
         val url = "http://10.0.2.2/uas_nmp/delete_lomba.php"
 
-        val sr = object : StringRequest(
+        val stringRequest = object : StringRequest(
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
@@ -82,10 +95,8 @@ class MyLombaAdapter(
                 return params
             }
         }
-        q.add(sr)
+        q.add(stringRequest)
     }
 
     override fun getItemCount() = listLomba.size
-
-    class LombaViewHolder(val binding: CardMyeventBinding) : RecyclerView.ViewHolder(binding.root)
 }

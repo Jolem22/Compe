@@ -17,25 +17,20 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        //mengisi arraylist fragment
         fragments.add(HomeFragment())
         fragments.add(ScheduleFragment())
         fragments.add(ProfileFragment())
 
-        //setup viewpager
         binding.viewPager.adapter = ViewPagerAdapter(this, fragments)
 
-        //handle perubahan halaman
         binding.viewPager.registerOnPageChangeCallback(
             object: ViewPager2.OnPageChangeCallback(){
                 override fun onPageSelected(position: Int) {
-                    //memindahkan state aktif bottomnav
                     val menuId = binding.bottomNav.menu[position].itemId
                     binding.bottomNav.selectedItemId = menuId
                 }
             })
 
-        //handle buttom nav jika di klik
         binding.bottomNav.setOnItemSelectedListener {
             if(it.itemId == R.id.itemHome){
                 binding.viewPager.currentItem = 0

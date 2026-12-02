@@ -11,16 +11,12 @@ import com.squareup.picasso.Picasso
 class DetailLombaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailLombaBinding
 
-    companion object {
-        const val EXTRA_LOMBA = "EXTRA_LOMBA"
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDetailLombaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val lomba = intent.getSerializableExtra(EXTRA_LOMBA) as Lomba
+        val lomba = intent.getSerializableExtra("EXTRA_LOMBA") as Lomba
 
         if (lomba.image_url.isNotEmpty() && lomba.image_url != "null") {
             Picasso.get().load(lomba.image_url).into(binding.imgDetailLomba)
@@ -49,7 +45,6 @@ class DetailLombaActivity : AppCompatActivity() {
         }
     }
 
-    // Teks kosong atau "null" ditampilkan sebagai "-"
     private fun tampil(teks: String): String {
         return if (teks.isEmpty() || teks == "null") "-" else teks
     }

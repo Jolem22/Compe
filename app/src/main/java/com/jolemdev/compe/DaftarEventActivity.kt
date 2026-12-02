@@ -16,6 +16,7 @@ import com.jolemdev.compe.databinding.ActivityDaftarEventBinding
 import org.json.JSONObject
 
 class DaftarEventActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityDaftarEventBinding
     private var userId: Int = 1
     private var currentTabPosition: Int = 0
@@ -25,14 +26,13 @@ class DaftarEventActivity : AppCompatActivity() {
         binding = ActivityDaftarEventBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        userId = intent.getIntExtra(LoginActivity.USER_ID, 1)
+        userId = intent.getIntExtra("USER_ID", 1)
 
         binding.btnBackDaftarEvent.setOnClickListener { finish() }
         binding.txtBackDaftarEvent.setOnClickListener { finish() }
 
         binding.rvDaftarEvent.layoutManager = LinearLayoutManager(this)
 
-        // Pindah tab lomba/pnitia
         binding.tlDaftarEvent.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 currentTabPosition = binding.tlDaftarEvent.selectedTabPosition

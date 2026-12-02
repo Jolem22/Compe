@@ -19,21 +19,14 @@ import java.util.Locale
 
 class EditLombaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditLombaBinding
-    private lateinit var lomba: Lomba
+    private var lombaId: Int = -1
 
-    companion object {
-        const val EXTRA_LOMBA = "EXTRA_LOMBA"
-    }
-
-    // Sama dengan pilihan di TambahLombaActivity
     private val daftarTingkat = arrayOf("Internal", "Nasional", "Internasional")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityEditLombaBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        lomba = intent.getSerializableExtra(EXTRA_LOMBA) as Lomba
 
         val adapter = ArrayAdapter(
             this,
@@ -59,21 +52,24 @@ class EditLombaActivity : AppCompatActivity() {
     }
 
     private fun isiDataAwal() {
-        binding.txtEditNamaLomba.setText(lomba.judul)
-        binding.txtEditDeskripsiLomba.setText(lomba.deskripsi)
-        binding.txtEditDeadlineLomba.setText(lomba.deadline)
-        binding.txtEditLinkSumberLomba.setText(lomba.link_sumber)
-        binding.txtEditLinkPendaftaranLomba.setText(lomba.link_pendaftaran)
-        binding.txtEditKontakTelpLomba.setText(lomba.kontak_telp)
-        binding.txtEditKontakEmailLomba.setText(lomba.kontak_email)
-        binding.txtEditImageUrlLomba.setText(lomba.image_url)
+        lombaId = intent.getIntExtra("id", -1)
+        binding.txtEditNamaLomba.setText(intent.getStringExtra("judul") ?: "")
+        binding.txtEditDeskripsiLomba.setText(intent.getStringExtra("deskripsi") ?: "")
+        binding.txtEditDeadlineLomba.setText(intent.getStringExtra("deadline") ?: "")
+        binding.txtEditLinkSumberLomba.setText(intent.getStringExtra("link_sumber") ?: "")
+        binding.txtEditLinkPendaftaranLomba.setText(intent.getStringExtra("link_pendaftaran") ?: "")
+        binding.txtEditKontakTelpLomba.setText(intent.getStringExtra("kontak_telp") ?: "")
+        binding.txtEditKontakEmailLomba.setText(intent.getStringExtra("kontak_email") ?: "")
+        binding.txtEditImageUrlLomba.setText(intent.getStringExtra("image_url") ?: "")
 
-        val posisi = daftarTingkat.indexOf(lomba.tingkat)
+        val tingkat = intent.getStringExtra("tingkat") ?: ""
+        val posisi = daftarTingkat.indexOf(tingkat)
         if (posisi >= 0) {
             binding.spnEditTingkatLomba.setSelection(posisi)
         }
 
-        binding.cbEditBerkelompok.isChecked = lomba.is_berkelompok == 1
+        val isBerkelompok = intent.getIntExtra("is_berkelompok", 0)
+        binding.cbEditBerkelompok.isChecked = (isBerkelompok == 1)
     }
 
     private fun showDatePicker(targetEditText: EditText) {
@@ -134,7 +130,7 @@ class EditLombaActivity : AppCompatActivity() {
         ) {
             override fun getParams(): MutableMap<String, String> {
                 val params = HashMap<String, String>()
-                params["id"] = lomba.id.toString()
+                params["id"] = lombaId.toString()
                 params["judul"] = judul
                 params["tingkat"] = tingkat
                 params["deskripsi"] = deskripsi
