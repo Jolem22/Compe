@@ -2,13 +2,14 @@ package com.jolemdev.compe
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.fragment.app.Fragment
 import com.android.volley.Request
+import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.jolemdev.compe.databinding.FragmentProfileBinding
@@ -18,18 +19,24 @@ import org.json.JSONObject
 class ProfileFragment : Fragment() {
     private lateinit var binding: FragmentProfileBinding
     private var userId: Int = 1
-    private var currentPhotoUrl:String = ""
-    private val baseUrl="http://10.0.2.2/uas_nmp"
+    private var currentPhotoUrl: String = ""
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        binding=FragmentProfileBinding.inflate(inflater, container, false)
+        binding = FragmentProfileBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        userId = requireActivity().intent.getIntExtra("USER_ID", 1)
+        userId = requireActivity().intent.getIntExtra(LoginActivity.USER_ID, 1)
+
+        // Menuju halaman Daftar Event (edit / hapus lomba dan panitia milik sendiri)
+        binding.btnDaftarEvent.setOnClickListener {
+            val intent = Intent(requireContext(), DaftarEventActivity::class.java)
+            intent.putExtra(LoginActivity.USER_ID, userId)
+            startActivity(intent)
+        }
 
         binding.btnEditProfil.setOnClickListener {
             val intent = Intent(requireContext(), EditProfileActivity::class.java)
@@ -52,52 +59,52 @@ class ProfileFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        // Dipanggil saat halaman tampil, termasuk setelah kembali dari Edit Profile
         loadProfil()
     }
 
     private fun loadProfil() {
-        val url = "$baseUrl/get_profil.php?id=$userId"
-        val queue = Volley.newRequestQueue(requireContext())
+        val q = Volley.newRequestQueue(requireContext())
+        val url = "http://10.0.2.2/uas_nmp/get_profil.php"
 
-        val stringRequest = StringRequest(
-            Request.Method.GET, url,
-            { response ->
-                Log.d("apiresult", response)
-                val jsonObj = JSONObject(response)
-                if(jsonObj.getString("result") == "OK") {
-                    val data = jsonObj.getJSONObject("data")
+        val stringRequest = object : StringRequest(
+            Request.Method.POST, url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                    val data = obj.getJSONObject("data")
                     binding.txtNrp.text = data.getString("nrp")
                     binding.txtNama.text = data.getString("username")
+
                     val jurusan = data.getString("jurusan")
-                    binding.txtJurusan.text = if (jurusan.isEmpty() || jurusan == "null") "-" else jurusan
+                    binding.txtJurusan.text = if (jurusan == "" || jurusan == "null") "-" else jurusan
 
                     val jenisKelamin = data.getString("jenis_kelamin")
-                    binding.txtJenisKelamin.text = if (jenisKelamin.isEmpty() || jenisKelamin == "null") "-" else jenisKelamin
+                    binding.txtJenisKelamin.text = if (jenisKelamin == "" || jenisKelamin == "null") "-" else jenisKelamin
 
                     binding.txtEmail.text = data.getString("email")
 
                     currentPhotoUrl = data.getString("photo_profile")
-
-                    if (currentPhotoUrl.isNotEmpty()) {
-                        Picasso.get()
-                            .load(currentPhotoUrl)
-                            .into(binding.imgAvatar)
+                    if (currentPhotoUrl != "") {
+                        Picasso.get().load(currentPhotoUrl).into(binding.imgAvatar)
                     } else {
                         binding.imgAvatar.setImageResource(R.drawable.baseline_person_24)
                     }
                 } else {
-                    Toast.makeText(requireContext(), jsonObj.getString("message"), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), obj.getString("message"), Toast.LENGTH_SHORT).show()
                 }
             },
-            { error ->
-                Log.e("apiresult", error.message.toString())
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
                 Toast.makeText(requireContext(), "Gagal memuat profil", Toast.LENGTH_SHORT).show()
             }
-        )
-
-        queue.add(stringRequest)
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = HashMap<String, String>()
+                params["id"] = userId.toString()
+                return params
+            }
+        }
+        q.add(stringRequest)
     }
-
-
 }

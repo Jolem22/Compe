@@ -8,6 +8,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
+import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.jolemdev.compe.databinding.ActivityEditLombaBinding
@@ -18,73 +19,61 @@ import java.util.Locale
 
 class EditLombaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditLombaBinding
-    private var lombaId: Int = -1
-    private val baseUrl = "http://10.0.2.2/uas_nmp"
+    private lateinit var lomba: Lomba
 
-    private val daftarKategori = arrayOf(
-        "IT & Pemrograman",
-        "UI/UX & Desain",
-        "Bisnis & Kewirausahaan",
-        "Karya Tulis & Esai",
-        "Olahraga & E-Sport",
-        "Seni & Fotografi",
-        "Lainnya"
-    )
+    companion object {
+        const val EXTRA_LOMBA = "EXTRA_LOMBA"
+    }
+
+    // Sama dengan pilihan di TambahLombaActivity
+    private val daftarTingkat = arrayOf("Internal", "Nasional", "Internasional")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityEditLombaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        lomba = intent.getSerializableExtra(EXTRA_LOMBA) as Lomba
+
         val adapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_item,
-            daftarKategori
+            daftarTingkat
         )
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spnEditKategoriLomba.adapter = adapter
+        binding.spnEditTingkatLomba.adapter = adapter
 
-        // Fill form data from Intent
         isiDataAwal()
 
         binding.txtEditDeadlineLomba.setOnClickListener {
             showDatePicker(binding.txtEditDeadlineLomba)
         }
 
-        binding.txtEditTanggalLomba.setOnClickListener {
-            showDatePicker(binding.txtEditTanggalLomba)
-        }
-
-        // Tombol Simpan Perubahan
         binding.btnSimpanEditLomba.setOnClickListener {
             updateDataLomba()
         }
 
-        // Tombol Batal
         binding.btnBatalEditLomba.setOnClickListener {
             finish()
         }
     }
 
     private fun isiDataAwal() {
-        lombaId = intent.getIntExtra("lomba_id", -1)
-        binding.txtEditNamaLomba.setText(intent.getStringExtra("nama_lomba") ?: "")
-        binding.txtEditDeskripsiLomba.setText(intent.getStringExtra("deskripsi") ?: "")
-        binding.txtEditDeadlineLomba.setText(intent.getStringExtra("deadline") ?: "")
-        binding.txtEditTanggalLomba.setText(intent.getStringExtra("tanggal_lomba") ?: "")
-        binding.txtEditBiayaLomba.setText(intent.getStringExtra("biaya") ?: "")
-        binding.txtEditKontakTelpLomba.setText(intent.getStringExtra("kontak_telp") ?: "")
-        binding.txtEditLinkPendaftaranLomba.setText(intent.getStringExtra("link_pendaftaran") ?: "")
-        binding.txtEditImageUrlLomba.setText(intent.getStringExtra("image_url") ?: "")
+        binding.txtEditNamaLomba.setText(lomba.judul)
+        binding.txtEditDeskripsiLomba.setText(lomba.deskripsi)
+        binding.txtEditDeadlineLomba.setText(lomba.deadline)
+        binding.txtEditLinkSumberLomba.setText(lomba.link_sumber)
+        binding.txtEditLinkPendaftaranLomba.setText(lomba.link_pendaftaran)
+        binding.txtEditKontakTelpLomba.setText(lomba.kontak_telp)
+        binding.txtEditKontakEmailLomba.setText(lomba.kontak_email)
+        binding.txtEditImageUrlLomba.setText(lomba.image_url)
 
-        val kategoriSaatIni = intent.getStringExtra("kategori") ?: ""
-        val posisiKategori = daftarKategori.indexOf(kategoriSaatIni)
-        if (posisiKategori >= 0) {
-            binding.spnEditKategoriLomba.setSelection(posisiKategori)
+        val posisi = daftarTingkat.indexOf(lomba.tingkat)
+        if (posisi >= 0) {
+            binding.spnEditTingkatLomba.setSelection(posisi)
         }
 
-        val isBerkelompok = intent.getIntExtra("is_berkelompok", 0) == 1
-        binding.cbEditBerkelompok.isChecked = isBerkelompok
+        binding.cbEditBerkelompok.isChecked = lomba.is_berkelompok == 1
     }
 
     private fun showDatePicker(targetEditText: EditText) {
@@ -109,64 +98,56 @@ class EditLombaActivity : AppCompatActivity() {
     }
 
     private fun updateDataLomba() {
-        val namaLomba = binding.txtEditNamaLomba.text.toString().trim()
+        val judul = binding.txtEditNamaLomba.text.toString().trim()
+        val tingkat = binding.spnEditTingkatLomba.selectedItem.toString()
         val deskripsi = binding.txtEditDeskripsiLomba.text.toString().trim()
-        val deadline = binding.txtEditDeadlineLomba.text.toString().trim()
-        val tanggalLomba = binding.txtEditTanggalLomba.text.toString().trim()
-        val biaya = binding.txtEditBiayaLomba.text.toString().trim()
-        val kontakTelp = binding.txtEditKontakTelpLomba.text.toString().trim()
-        val linkPendaftaran = binding.txtEditLinkPendaftaranLomba.text.toString().trim()
-        val imageUrl = binding.txtEditImageUrlLomba.text.toString().trim()
-        val kategori = binding.spnEditKategoriLomba.selectedItem.toString()
         val isBerkelompok = if (binding.cbEditBerkelompok.isChecked) "1" else "0"
+        val deadline = binding.txtEditDeadlineLomba.text.toString().trim()
+        val linkSumber = binding.txtEditLinkSumberLomba.text.toString().trim()
+        val linkPendaftaran = binding.txtEditLinkPendaftaranLomba.text.toString().trim()
+        val kontakTelp = binding.txtEditKontakTelpLomba.text.toString().trim()
+        val kontakEmail = binding.txtEditKontakEmailLomba.text.toString().trim()
+        val imageUrl = binding.txtEditImageUrlLomba.text.toString().trim()
 
-        if (namaLomba.isEmpty() || deadline.isEmpty()) {
-            Toast.makeText(this, "Nama lomba dan deadline wajib diisi", Toast.LENGTH_SHORT).show()
+        if (judul.isEmpty() || deadline.isEmpty()) {
+            Toast.makeText(this, "Judul lomba dan deadline wajib diisi", Toast.LENGTH_SHORT).show()
             return
         }
 
-        val url = "$baseUrl/update_lomba.php"
-        val queue = Volley.newRequestQueue(this)
+        val q = Volley.newRequestQueue(this)
+        val url = "http://10.0.2.2/uas_nmp/update_lomba.php"
 
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
-            { response ->
-                Log.d("apiresult", response)
-                try {
-                    val jsonObj = JSONObject(response)
-                    val result = jsonObj.getString("result")
-                    val message = jsonObj.getString("message")
-
-                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-                    if (result == "OK" || result == "SUCCESS") {
-                        finish() // Tutup activity setelah berhasil simpan
-                    }
-                } catch (e: Exception) {
-                    Log.e("apiresult", e.message.toString())
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                    finish()
                 }
             },
-            { error ->
-                Log.e("apiresult", error.message.toString())
-                Toast.makeText(this, "Gagal menyimpan perubahan: ${error.message}", Toast.LENGTH_SHORT).show()
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(this, "Gagal menyimpan perubahan", Toast.LENGTH_SHORT).show()
             }
         ) {
             override fun getParams(): MutableMap<String, String> {
                 val params = HashMap<String, String>()
-                params["id"] = lombaId.toString()
-                params["nama_lomba"] = namaLomba
-                params["kategori"] = kategori
+                params["id"] = lomba.id.toString()
+                params["judul"] = judul
+                params["tingkat"] = tingkat
                 params["deskripsi"] = deskripsi
                 params["is_berkelompok"] = isBerkelompok
                 params["deadline"] = deadline
-                params["tanggal_lomba"] = tanggalLomba
-                params["biaya"] = biaya
-                params["kontak_telp"] = kontakTelp
+                params["link_sumber"] = linkSumber
                 params["link_pendaftaran"] = linkPendaftaran
+                params["kontak_telp"] = kontakTelp
+                params["kontak_email"] = kontakEmail
                 params["image_url"] = imageUrl
                 return params
             }
         }
-
-        queue.add(stringRequest)
+        q.add(stringRequest)
     }
 }

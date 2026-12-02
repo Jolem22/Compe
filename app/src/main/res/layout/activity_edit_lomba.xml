@@ -27,10 +27,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Perbarui detail kompetisi yang dipublikasikan"
-            android:textColor="?android:attr/textColorSecondary"
+            android:textColor="#757575"
             android:textSize="14sp" />
 
-        <com.google.android.material.card.MaterialCardView
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -46,8 +46,9 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nama Lomba *"
-                    android:textColor="?android:attr/textColorSecondary"
+                    android:layout_marginTop="0dp"
+                    android:text="Judul Lomba *"
+                    android:textColor="#757575"
                     android:textSize="13sp" />
 
                 <EditText
@@ -62,12 +63,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Kategori Lomba"
-                    android:textColor="?android:attr/textColorSecondary"
+                    android:text="Tingkat Lomba"
+                    android:textColor="#757575"
                     android:textSize="13sp" />
 
                 <Spinner
-                    android:id="@+id/spnEditKategoriLomba"
+                    android:id="@+id/spnEditTingkatLomba"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="4dp" />
@@ -77,7 +78,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="Deskripsi Lomba"
-                    android:textColor="?android:attr/textColorSecondary"
+                    android:textColor="#757575"
                     android:textSize="13sp" />
 
                 <EditText
@@ -103,7 +104,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="Deadline Pendaftaran *"
-                    android:textColor="?android:attr/textColorSecondary"
+                    android:textColor="#757575"
                     android:textSize="13sp" />
 
                 <EditText
@@ -120,50 +121,16 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Tanggal Pelaksanaan Lomba *"
-                    android:textColor="?android:attr/textColorSecondary"
+                    android:text="Link Sumber Informasi"
+                    android:textColor="#757575"
                     android:textSize="13sp" />
 
                 <EditText
-                    android:id="@+id/txtEditTanggalLomba"
+                    android:id="@+id/txtEditLinkSumberLomba"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:clickable="true"
-                    android:focusable="false"
-                    android:inputType="none"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Biaya Pendaftaran (Rp)"
-                    android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="13sp" />
-
-                <EditText
-                    android:id="@+id/txtEditBiayaLomba"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:inputType="number"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Nomor WhatsApp Contact Person"
-                    android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="13sp" />
-
-                <EditText
-                    android:id="@+id/txtEditKontakTelpLomba"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:inputType="phone"
+                    android:inputType="textUri"
                     android:textSize="16sp" />
 
                 <TextView
@@ -171,7 +138,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="Link Pendaftaran (Google Form / Web)"
-                    android:textColor="?android:attr/textColorSecondary"
+                    android:textColor="#757575"
                     android:textSize="13sp" />
 
                 <EditText
@@ -186,8 +153,40 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:text="Nomor WhatsApp Contact Person"
+                    android:textColor="#757575"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/txtEditKontakTelpLomba"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:inputType="phone"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Email Contact Person"
+                    android:textColor="#757575"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/txtEditKontakEmailLomba"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:inputType="textEmailAddress"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
                     android:text="URL Gambar Poster"
-                    android:textColor="?android:attr/textColorSecondary"
+                    android:textColor="#757575"
                     android:textSize="13sp" />
 
                 <EditText
@@ -199,7 +198,7 @@
                     android:textSize="16sp" />
 
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </androidx.cardview.widget.CardView>
 
         <Button
             android:id="@+id/btnSimpanEditLomba"
@@ -210,7 +209,7 @@
 
         <Button
             android:id="@+id/btnBatalEditLomba"
-            style="?attr/materialButtonOutlinedStyle"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"

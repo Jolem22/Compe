@@ -7,6 +7,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
+import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.jolemdev.compe.databinding.ActivityEditPanitiaBinding
@@ -17,15 +18,19 @@ import java.util.Locale
 
 class EditPanitiaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditPanitiaBinding
-    private var panitiaId: Int = -1
-    private val baseUrl = "http://10.0.2.2/uas_nmp"
+    private lateinit var panitia: Panitia
+
+    companion object {
+        const val EXTRA_PANITIA = "EXTRA_PANITIA"
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityEditPanitiaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Fill form data from Intent
+        panitia = intent.getSerializableExtra(EXTRA_PANITIA) as Panitia
+
         isiDataAwal()
 
         binding.txtEditDeadline.setOnClickListener {
@@ -36,27 +41,24 @@ class EditPanitiaActivity : AppCompatActivity() {
             showDatePicker(binding.txtEditTanggalAcara)
         }
 
-        // Tombol Simpan Perubahan
         binding.btnSimpanEditPanitia.setOnClickListener {
             updateDataPanitia()
         }
 
-        // Tombol Batal
         binding.btnBatalEditPanitia.setOnClickListener {
             finish()
         }
     }
 
     private fun isiDataAwal() {
-        panitiaId = intent.getIntExtra("panitia_id", -1)
-        binding.txtEditNamaAcara.setText(intent.getStringExtra("nama_acara") ?: "")
-        binding.txtEditDeskripsi.setText(intent.getStringExtra("deskripsi") ?: "")
-        binding.txtEditDeadline.setText(intent.getStringExtra("deadline") ?: "")
-        binding.txtEditTanggalAcara.setText(intent.getStringExtra("tanggal_acara") ?: "")
-        binding.txtEditLokasi.setText(intent.getStringExtra("lokasi") ?: "")
-        binding.txtEditKontakTelp.setText(intent.getStringExtra("kontak_telp") ?: "")
-        binding.txtEditLinkPendaftaran.setText(intent.getStringExtra("link_pendaftaran") ?: "")
-        binding.txtEditImageUrl.setText(intent.getStringExtra("image_url") ?: "")
+        binding.txtEditNamaAcara.setText(panitia.nama_acara)
+        binding.txtEditDeskripsi.setText(panitia.deskripsi)
+        binding.txtEditDeadline.setText(panitia.deadline)
+        binding.txtEditTanggalAcara.setText(panitia.tanggal_acara)
+        binding.txtEditLokasi.setText(panitia.lokasi)
+        binding.txtEditKontakTelp.setText(panitia.kontak_telp)
+        binding.txtEditLinkPendaftaran.setText(panitia.link_pendaftaran)
+        binding.txtEditImageUrl.setText(panitia.image_url)
     }
 
     private fun showDatePicker(targetEditText: EditText) {
@@ -95,34 +97,27 @@ class EditPanitiaActivity : AppCompatActivity() {
             return
         }
 
-        val url = "$baseUrl/update_panitia.php"
-        val queue = Volley.newRequestQueue(this)
+        val q = Volley.newRequestQueue(this)
+        val url = "http://10.0.2.2/uas_nmp/update_panitia.php"
 
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
-            { response ->
-                Log.d("apiresult", response)
-                try {
-                    val jsonObj = JSONObject(response)
-                    val result = jsonObj.getString("result")
-                    val message = jsonObj.getString("message")
-
-                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-                    if (result == "OK" || result == "SUCCESS") {
-                        finish() // Tutup activity setelah berhasil simpan
-                    }
-                } catch (e: Exception) {
-                    Log.e("apiresult", e.message.toString())
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                    finish()
                 }
             },
-            { error ->
-                Log.e("apiresult", error.message.toString())
-                Toast.makeText(this, "Gagal menyimpan perubahan: ${error.message}", Toast.LENGTH_SHORT).show()
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(this, "Gagal menyimpan perubahan", Toast.LENGTH_SHORT).show()
             }
         ) {
             override fun getParams(): MutableMap<String, String> {
                 val params = HashMap<String, String>()
-                params["id"] = panitiaId.toString()
+                params["id"] = panitia.id.toString()
                 params["nama_acara"] = namaAcara
                 params["deskripsi"] = deskripsi
                 params["deadline"] = deadline
@@ -134,7 +129,6 @@ class EditPanitiaActivity : AppCompatActivity() {
                 return params
             }
         }
-
-        queue.add(stringRequest)
+        q.add(stringRequest)
     }
 }

@@ -54,7 +54,6 @@ class MyEventAdapter(
                 imgCardMyEvent.setImageResource(R.drawable.ilpc)
             }
 
-            // 1. Aksi Tombol EDIT
             btnEditMyEvent.setOnClickListener {
                 if (tipeTab == "LOMBA") {
                     val intent = Intent(context, EditLombaActivity::class.java)
@@ -75,7 +74,6 @@ class MyEventAdapter(
                 }
             }
 
-            // 2. Aksi Tombol HAPUS
             btnHapusMyEvent.setOnClickListener {
                 AlertDialog.Builder(context)
                     .setTitle("Hapus Event")

@@ -6,7 +6,6 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -64,7 +63,7 @@ class HomeFragment : Fragment() {
         }
 
         binding.fabAdd.setOnClickListener {
-            val userId = activity?.intent?.getIntExtra(LoginActivity.USER_ID, 1) ?: 1
+            val userId = requireActivity().intent.getIntExtra(LoginActivity.USER_ID, 1)
             if (selectedTabPosition == 0) {
                 val intent = Intent(activity, TambahLombaActivity::class.java)
                 intent.putExtra(LoginActivity.USER_ID, userId)
@@ -108,7 +107,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun loadDataLomba(cari: String = "") {
-        val q = Volley.newRequestQueue(activity)
+        val q = Volley.newRequestQueue(requireContext())
         val url = "http://10.0.2.2/uas_nmp/get_lomba.php"
 
         val stringRequest = object : StringRequest(
@@ -140,7 +139,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun loadDataPanitia(cari: String = "") {
-        val q = Volley.newRequestQueue(activity)
+        val q = Volley.newRequestQueue(requireContext())
         val url = "http://10.0.2.2/uas_nmp/get_panitia.php"
 
         val stringRequest = object : StringRequest(
@@ -172,8 +171,8 @@ class HomeFragment : Fragment() {
     }
 
     private fun loadUserHeader() {
-        val userId = activity?.intent?.getIntExtra(LoginActivity.USER_ID, 1) ?: 1
-        val q = Volley.newRequestQueue(activity)
+        val userId = requireActivity().intent.getIntExtra(LoginActivity.USER_ID, 1)
+        val q = Volley.newRequestQueue(requireContext())
         val url = "http://10.0.2.2/uas_nmp/get_profil.php"
 
         val stringRequest = object : StringRequest(
@@ -207,3 +206,4 @@ class HomeFragment : Fragment() {
         q.add(stringRequest)
     }
 }
+
