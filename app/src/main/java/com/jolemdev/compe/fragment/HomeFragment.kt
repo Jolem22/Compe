@@ -1,14 +1,5 @@
 package com.jolemdev.compe.fragment
 
-import com.jolemdev.compe.R
-import com.jolemdev.compe.adapter.LombaAdapter
-import com.jolemdev.compe.adapter.PanitiaAdapter
-
-import com.jolemdev.compe.activity.TambahLombaActivity
-import com.jolemdev.compe.activity.TambahPanitiaActivity
-import com.jolemdev.compe.model.Lomba
-import com.jolemdev.compe.model.Panitia
-
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -25,7 +16,14 @@ import com.android.volley.toolbox.Volley
 import com.google.android.material.tabs.TabLayout
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.jolemdev.compe.R
+import com.jolemdev.compe.activity.TambahLombaActivity
+import com.jolemdev.compe.activity.TambahPanitiaActivity
+import com.jolemdev.compe.adapter.LombaAdapter
+import com.jolemdev.compe.adapter.PanitiaAdapter
 import com.jolemdev.compe.databinding.FragmentHomeBinding
+import com.jolemdev.compe.model.Lomba
+import com.jolemdev.compe.model.Panitia
 import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
@@ -67,7 +65,7 @@ class HomeFragment : Fragment() {
             override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
 
-        binding.txtHomeSearchBar.setStartIconOnClickListener {
+        binding.btnSearch.setOnClickListener {
             val cari = binding.edtHomeSearch.text.toString()
             if (selectedTabPosition == 0) {
                 loadDataLomba(cari)
@@ -199,6 +197,4 @@ class HomeFragment : Fragment() {
         }
         q.add(stringRequest)
     }
-
-
 }
