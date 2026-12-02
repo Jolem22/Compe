@@ -56,13 +56,11 @@
         app:layout_constraintTop_toBottomOf="@+id/txtDaftarEvent">
 
         <com.google.android.material.tabs.TabItem
-            android:id="@+id/tLomba"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Lomba" />
 
         <com.google.android.material.tabs.TabItem
-            android:id="@+id/tPanitia"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Panitia" />
@@ -80,6 +78,4 @@
         app:layout_constraintTop_toBottomOf="@+id/tlDaftarEvent"
         tools:listitem="@layout/card_myevent" />
 
-
 </androidx.constraintlayout.widget.ConstraintLayout>
-

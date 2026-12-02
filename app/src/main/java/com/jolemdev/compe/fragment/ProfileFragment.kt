@@ -36,7 +36,6 @@ class ProfileFragment : Fragment() {
 
         userId = requireActivity().intent.getIntExtra("USER_ID", 1)
 
-        // Menuju halaman Daftar Event (edit / hapus lomba dan panitia milik sendiri)
         binding.btnDaftarEvent.setOnClickListener {
             val intent = Intent(requireContext(), DaftarEventActivity::class.java)
             intent.putExtra("USER_ID", userId)
