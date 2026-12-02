@@ -30,7 +30,7 @@
             android:textColor="?android:attr/textColorSecondary"
             android:textSize="14sp" />
 
-        <com.google.android.material.card.MaterialCardView
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -177,7 +177,7 @@
                     android:textSize="16sp" />
 
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </androidx.cardview.widget.CardView>
 
         <Button
             android:id="@+id/btnSimpanEditPanitia"
