@@ -33,6 +33,7 @@ class HomeFragment : Fragment() {
 
     private lateinit var binding: FragmentHomeBinding
     private var selectedTabPosition: Int = 0
+    private var userId: Int = 1
     var lombas: ArrayList<Lomba> = ArrayList()
     var panitias: ArrayList<Panitia> = ArrayList()
 
@@ -46,6 +47,8 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        userId = requireActivity().intent.getIntExtra("USER_ID", 1)
 
         binding.rvHomeEvents.layoutManager = LinearLayoutManager(activity)
 
@@ -74,7 +77,6 @@ class HomeFragment : Fragment() {
         }
 
         binding.fabAdd.setOnClickListener {
-            val userId = requireActivity().intent.getIntExtra("USER_ID", 1)
             if (selectedTabPosition == 0) {
                 val intent = Intent(activity, TambahLombaActivity::class.java)
                 intent.putExtra("USER_ID", userId)
@@ -115,7 +117,7 @@ class HomeFragment : Fragment() {
                 } else {
                     lombas = ArrayList()
                 }
-                binding.rvHomeEvents.adapter = LombaAdapter(lombas)
+                binding.rvHomeEvents.adapter = LombaAdapter(lombas, userId)
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
@@ -147,7 +149,7 @@ class HomeFragment : Fragment() {
                 } else {
                     panitias = ArrayList()
                 }
-                binding.rvHomeEvents.adapter = PanitiaAdapter(panitias)
+                binding.rvHomeEvents.adapter = PanitiaAdapter(panitias, userId)
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
@@ -164,7 +166,6 @@ class HomeFragment : Fragment() {
     }
 
     private fun loadUserHeader() {
-        val userId = requireActivity().intent.getIntExtra("USER_ID", 1)
         val q = Volley.newRequestQueue(requireContext())
         val url = "http://10.0.2.2/uas_nmp/get_profil.php"
 
@@ -198,5 +199,6 @@ class HomeFragment : Fragment() {
         }
         q.add(stringRequest)
     }
-}
 
+
+}
