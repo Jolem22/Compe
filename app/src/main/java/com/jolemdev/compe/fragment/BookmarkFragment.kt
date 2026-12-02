@@ -18,17 +18,17 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.jolemdev.compe.adapter.LombaAdapter
 import com.jolemdev.compe.adapter.PanitiaAdapter
-import com.jolemdev.compe.databinding.FragmentScheduleBinding
+import com.jolemdev.compe.databinding.FragmentBookmarkBinding
 import com.jolemdev.compe.model.Lomba
 import com.jolemdev.compe.model.Panitia
 import org.json.JSONObject
 
-class ScheduleFragment : Fragment() {
-    private lateinit var binding: FragmentScheduleBinding
+class BookmarkFragment : Fragment() {
+    private lateinit var binding: FragmentBookmarkBinding
     private var userId: Int = 1
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        binding = FragmentScheduleBinding.inflate(inflater, container, false)
+        binding = FragmentBookmarkBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -38,11 +38,11 @@ class ScheduleFragment : Fragment() {
         val sharedPref = requireActivity().getSharedPreferences("USER_SESSION", Context.MODE_PRIVATE)
         userId = requireActivity().intent.getIntExtra("USER_ID", 1)
 
-        binding.recViewSchedule.layoutManager = LinearLayoutManager(requireContext())
+        binding.recViewBookmark.layoutManager = LinearLayoutManager(requireContext())
 
         loadBookmarkLomba()
 
-        binding.tabLayoutSchedule.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+        binding.tabLayoutBookmark.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 when (tab?.position) {
                     0 -> loadBookmarkLomba()
@@ -57,7 +57,7 @@ class ScheduleFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        if (binding.tabLayoutSchedule.selectedTabPosition == 0) {
+        if (binding.tabLayoutBookmark.selectedTabPosition == 0) {
             loadBookmarkLomba()
         } else {
             loadBookmarkPanitia()
@@ -78,16 +78,16 @@ class ScheduleFragment : Fragment() {
                     val listLomba: ArrayList<Lomba> =
                         Gson().fromJson(obj.getJSONArray("data").toString(), sType)
 
-                    binding.txtEmptySchedule.visibility = View.GONE
-                    binding.recViewSchedule.visibility = View.VISIBLE
-                    binding.recViewSchedule.adapter = LombaAdapter(listLomba, userId) {
+                    binding.txtEmptyBookmark.visibility = View.GONE
+                    binding.recViewBookmark.visibility = View.VISIBLE
+                    binding.recViewBookmark.adapter = LombaAdapter(listLomba, userId) {
                         loadBookmarkLomba()
                     }
                 } else {
-                    binding.recViewSchedule.adapter = LombaAdapter(arrayListOf(), userId)
-                    binding.recViewSchedule.visibility = View.GONE
-                    binding.txtEmptySchedule.text = "Belum ada lomba yang di-bookmark"
-                    binding.txtEmptySchedule.visibility = View.VISIBLE
+                    binding.recViewBookmark.adapter = LombaAdapter(arrayListOf(), userId)
+                    binding.recViewBookmark.visibility = View.GONE
+                    binding.txtEmptyBookmark.text = "Belum ada lomba yang di-bookmark"
+                    binding.txtEmptyBookmark.visibility = View.VISIBLE
                 }
             },
             Response.ErrorListener { error ->
@@ -118,16 +118,16 @@ class ScheduleFragment : Fragment() {
                     val listPanitia: ArrayList<Panitia> =
                         Gson().fromJson(obj.getJSONArray("data").toString(), sType)
 
-                    binding.txtEmptySchedule.visibility = View.GONE
-                    binding.recViewSchedule.visibility = View.VISIBLE
-                    binding.recViewSchedule.adapter = PanitiaAdapter(listPanitia, userId) {
+                    binding.txtEmptyBookmark.visibility = View.GONE
+                    binding.recViewBookmark.visibility = View.VISIBLE
+                    binding.recViewBookmark.adapter = PanitiaAdapter(listPanitia, userId) {
                         loadBookmarkPanitia()
                     }
                 } else {
-                    binding.recViewSchedule.adapter = PanitiaAdapter(arrayListOf(), userId)
-                    binding.recViewSchedule.visibility = View.GONE
-                    binding.txtEmptySchedule.text = "Belum ada kepanitiaan yang di-bookmark"
-                    binding.txtEmptySchedule.visibility = View.VISIBLE
+                    binding.recViewBookmark.adapter = PanitiaAdapter(arrayListOf(), userId)
+                    binding.recViewBookmark.visibility = View.GONE
+                    binding.txtEmptyBookmark.text = "Belum ada kepanitiaan yang di-bookmark"
+                    binding.txtEmptyBookmark.visibility = View.VISIBLE
                 }
             },
             Response.ErrorListener { error ->

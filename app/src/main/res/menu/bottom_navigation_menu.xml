@@ -8,9 +8,9 @@
         android:title="Home"
         app:showAsAction="always" />
     <item
-        android:id="@+id/itemSchedule"
-        android:icon="@drawable/baseline_calendar_month_24"
-        android:title="Schedule"
+        android:id="@+id/itemBookmark"
+        android:icon="@drawable/baseline_menu_book_24"
+        android:title="Bookmark"
         app:showAsAction="always" />
     <item
         android:id="@+id/itemProfile"

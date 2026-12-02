@@ -4,12 +4,10 @@ import com.jolemdev.compe.R
 import com.jolemdev.compe.adapter.ViewPagerAdapter
 import com.jolemdev.compe.fragment.HomeFragment
 import com.jolemdev.compe.fragment.ProfileFragment
-import com.jolemdev.compe.fragment.ScheduleFragment
+import com.jolemdev.compe.fragment.BookmarkFragment
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.get
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.widget.ViewPager2
 import com.jolemdev.compe.databinding.ActivityMainBinding
@@ -24,7 +22,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         fragments.add(HomeFragment())
-        fragments.add(ScheduleFragment())
+        fragments.add(BookmarkFragment())
         fragments.add(ProfileFragment())
 
         binding.viewPager.adapter = ViewPagerAdapter(this, fragments)
@@ -32,7 +30,7 @@ class MainActivity : AppCompatActivity() {
         binding.viewPager.registerOnPageChangeCallback(
             object: ViewPager2.OnPageChangeCallback(){
                 override fun onPageSelected(position: Int) {
-                    val menuId = binding.bottomNav.menu[position].itemId
+                    val menuId = binding.bottomNav.menu.getItem(position).itemId
                     binding.bottomNav.selectedItemId = menuId
                 }
             })
@@ -40,7 +38,7 @@ class MainActivity : AppCompatActivity() {
         binding.bottomNav.setOnItemSelectedListener {
             if(it.itemId == R.id.itemHome){
                 binding.viewPager.currentItem = 0
-            } else if(it.itemId == R.id.itemSchedule){
+            } else if(it.itemId == R.id.itemBookmark){
                 binding.viewPager.currentItem = 1
             } else {
                 binding.viewPager.currentItem = 2
@@ -51,5 +49,3 @@ class MainActivity : AppCompatActivity() {
 
     }
 }
-
-
