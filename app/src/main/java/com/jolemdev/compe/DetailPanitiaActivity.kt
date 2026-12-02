@@ -40,11 +40,11 @@ class DetailPanitiaActivity : AppCompatActivity() {
     }
 
     private fun tampil(teks: String): String {
-        return if (teks.isEmpty() || teks == "null") "-" else teks
+        return if (teks == "" || teks == "null") "-" else teks
     }
 
     private fun bukaLink(link: String) {
-        if (link.isEmpty() || link == "null") {
+        if (link == "" || link == "null") {
             Toast.makeText(this, "Link belum tersedia", Toast.LENGTH_SHORT).show()
             return
         }
@@ -53,3 +53,5 @@ class DetailPanitiaActivity : AppCompatActivity() {
         startActivity(Intent.createChooser(intent, "Buka link dengan"))
     }
 }
+
+

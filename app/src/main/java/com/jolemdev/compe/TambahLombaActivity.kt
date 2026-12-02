@@ -84,7 +84,7 @@ class TambahLombaActivity : AppCompatActivity() {
         val kontakEmail = binding.txtKontakEmailLomba.text.toString().trim()
         val imageUrl = binding.txtImageUrlLomba.text.toString().trim()
 
-        if(judul.isEmpty() || deadline.isEmpty()) {
+        if(judul == "" || deadline == "") {
             Toast.makeText(
                 this,
                 "Judul lomba dan deadline pendaftaran wajib diisi",
@@ -134,3 +134,5 @@ class TambahLombaActivity : AppCompatActivity() {
 
 
 }
+
+

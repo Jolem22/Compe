@@ -75,7 +75,7 @@ class TambahPanitiaActivity : AppCompatActivity() {
         val linkPendaftaran = binding.txtLinkPendaftaran.text.toString().trim()
         val imageUrl = binding.txtImageUrl.text.toString().trim()
 
-        if(namaAcara.isEmpty() || deadline.isEmpty() || tanggalAcara.isEmpty()) {
+        if(namaAcara == "" || deadline == "" || tanggalAcara == "") {
             Toast.makeText(
                 this,
                 "Nama acara, deadline, dan tanggal acara wajib diisi",
@@ -127,3 +127,4 @@ class TambahPanitiaActivity : AppCompatActivity() {
     }
 
 }
+

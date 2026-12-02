@@ -92,12 +92,12 @@ class EditProfileActivity : AppCompatActivity() {
             else -> ""
         }
 
-        if(nrp.isEmpty() || username.isEmpty() || email.isEmpty()) {
+        if(nrp == "" || username == "" || email == "") {
             Toast.makeText(this, "NRP, Username, dan Email tidak boleh kosong", Toast.LENGTH_SHORT).show()
             return
         }
 
-        if(jenisKelamin.isEmpty()) {
+        if(jenisKelamin == "") {
             Toast.makeText(this, "Pilih jenis kelamin terlebih dahulu", Toast.LENGTH_SHORT).show()
             return
         }
@@ -137,3 +137,5 @@ class EditProfileActivity : AppCompatActivity() {
         queue.add(stringRequest)
     }
 }
+
+

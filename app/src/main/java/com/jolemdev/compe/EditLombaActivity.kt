@@ -105,7 +105,7 @@ class EditLombaActivity : AppCompatActivity() {
         val kontakEmail = binding.txtEditKontakEmailLomba.text.toString().trim()
         val imageUrl = binding.txtEditImageUrlLomba.text.toString().trim()
 
-        if (judul.isEmpty() || deadline.isEmpty()) {
+        if (judul == "" || deadline == "") {
             Toast.makeText(this, "Judul lomba dan deadline wajib diisi", Toast.LENGTH_SHORT).show()
             return
         }
@@ -147,3 +147,5 @@ class EditLombaActivity : AppCompatActivity() {
         q.add(stringRequest)
     }
 }
+
+

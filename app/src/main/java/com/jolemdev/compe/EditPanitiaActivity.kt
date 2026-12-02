@@ -87,7 +87,7 @@ class EditPanitiaActivity : AppCompatActivity() {
         val linkPendaftaran = binding.txtEditLinkPendaftaran.text.toString().trim()
         val imageUrl = binding.txtEditImageUrl.text.toString().trim()
 
-        if (namaAcara.isEmpty() || deadline.isEmpty()) {
+        if (namaAcara == "" || deadline == "") {
             Toast.makeText(this, "Nama acara dan deadline wajib diisi", Toast.LENGTH_SHORT).show()
             return
         }
@@ -127,3 +127,5 @@ class EditPanitiaActivity : AppCompatActivity() {
         q.add(stringRequest)
     }
 }
+
+
