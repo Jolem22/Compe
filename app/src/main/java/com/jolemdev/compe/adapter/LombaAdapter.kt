@@ -1,16 +1,24 @@
 package com.jolemdev.compe.adapter
 
-import com.jolemdev.compe.activity.DetailLombaActivity
-import com.jolemdev.compe.model.Lomba
-
+import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import com.android.volley.Request
+import com.android.volley.Response
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
+import com.jolemdev.compe.activity.DetailLombaActivity
 import com.jolemdev.compe.databinding.CardLombaBinding
+import com.jolemdev.compe.model.Lomba
 import com.squareup.picasso.Picasso
+import org.json.JSONObject
 
-class LombaAdapter(val lombaList: ArrayList<Lomba>) : RecyclerView.Adapter<LombaAdapter.LombaViewHolder>() {
+class LombaAdapter(val lombaList: ArrayList<Lomba>, val userId: Int = 1, val onBookmarkChanged: (() -> Unit)? = null)
+    : RecyclerView.Adapter<LombaAdapter.LombaViewHolder>() {
 
     class LombaViewHolder(val binding: CardLombaBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -30,6 +38,10 @@ class LombaAdapter(val lombaList: ArrayList<Lomba>) : RecyclerView.Adapter<Lomba
             Picasso.get().load(lomba.image_url).into(holder.binding.imageCardLomba)
         }
 
+        holder.binding.btnMarkLomba.setOnClickListener {
+            toggleBookmark(it.context, lomba.id)
+        }
+
         holder.binding.btnDetailsLomba.setOnClickListener {
             val intent = Intent(it.context, DetailLombaActivity::class.java)
             intent.putExtra("EXTRA_LOMBA", lomba)
@@ -37,8 +49,39 @@ class LombaAdapter(val lombaList: ArrayList<Lomba>) : RecyclerView.Adapter<Lomba
         }
     }
 
+    private fun toggleBookmark(context: Context, lombaId: Int) {
+        val q = Volley.newRequestQueue(context)
+        val url = "http://10.0.2.2/uas_nmp/bookmark.php"
+
+        val stringRequest = object : StringRequest(
+            Request.Method.POST, url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                if (obj.getString("result") == "OK") {
+                    onBookmarkChanged?.invoke()
+                }
+            },
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(context, "Gagal memproses bookmark", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = HashMap<String, String>()
+                params["user_id"] = userId.toString()
+                params["tipe"] = "lomba"
+                params["item_id"] = lombaId.toString()
+                return params
+            }
+        }
+        q.add(stringRequest)
+    }
+
     override fun getItemCount(): Int {
         return lombaList.size
     }
-}
 
+
+}
