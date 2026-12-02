@@ -15,6 +15,14 @@ import org.json.JSONObject
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
+
+    companion object {
+        const val USER_ID = "USER_ID"
+        const val USERNAME = "USERNAME"
+        const val NRP = "NRP"
+        const val PHOTO = "PHOTO"
+    }
+    
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
@@ -48,10 +56,10 @@ class LoginActivity : AppCompatActivity() {
                         Toast.makeText(this, "Login Berhasil!", Toast.LENGTH_SHORT).show()
 
                         val intent = Intent(this, MainActivity::class.java)
-                        intent.putExtra("USER_ID", userId)
-                        intent.putExtra("USERNAME", username)
-                        intent.putExtra("NRP", nrp)
-                        intent.putExtra("PHOTO", photoUrl)
+                        intent.putExtra(USER_ID, userId)
+                        intent.putExtra(USERNAME, username)
+                        intent.putExtra(NRP, nrp)
+                        intent.putExtra(PHOTO, photoUrl)
                         startActivity(intent)
                         finish()
                     } else {
