@@ -1,4 +1,6 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.activity
+
+import com.jolemdev.compe.R
 
 import android.os.Bundle
 import android.util.Log

@@ -1,4 +1,6 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.activity
+
+import com.jolemdev.compe.R
 
 import android.app.DatePickerDialog
 import android.os.Bundle

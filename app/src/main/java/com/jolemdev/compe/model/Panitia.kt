@@ -1,4 +1,4 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.model
 
 import java.io.Serializable
 
@@ -13,3 +13,5 @@ data class Panitia(
     val link_pendaftaran: String,
     val image_url: String
 ) : Serializable
+
+

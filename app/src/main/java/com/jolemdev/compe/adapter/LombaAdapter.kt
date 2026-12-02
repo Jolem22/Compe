@@ -1,4 +1,7 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.adapter
+
+import com.jolemdev.compe.activity.DetailLombaActivity
+import com.jolemdev.compe.model.Lomba
 
 import android.content.Intent
 import android.view.LayoutInflater
@@ -38,3 +41,4 @@ class LombaAdapter(val lombaList: ArrayList<Lomba>) : RecyclerView.Adapter<Lomba
         return lombaList.size
     }
 }
+

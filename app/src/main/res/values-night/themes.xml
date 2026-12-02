@@ -1,7 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Tema aplikasi Compe (Material 3), warna diambil dari colors.xml -->
     <style name="Base.Theme.Compe" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/compe_primary</item>
+        <item name="colorOnPrimary">@color/compe_on_primary</item>
+        <item name="colorPrimaryContainer">@color/compe_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/compe_on_primary_container</item>
+        <item name="colorSecondary">@color/compe_secondary</item>
+        <item name="colorOnSecondary">@color/compe_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/compe_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/compe_on_secondary_container</item>
+        <item name="colorSurface">@color/compe_surface</item>
+        <item name="colorOnSurface">@color/compe_on_surface</item>
+        <item name="colorError">@color/compe_error</item>
     </style>
 </resources>

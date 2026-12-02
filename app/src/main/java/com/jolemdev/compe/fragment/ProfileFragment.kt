@@ -1,4 +1,9 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.fragment
+
+import com.jolemdev.compe.R
+import com.jolemdev.compe.activity.DaftarEventActivity
+import com.jolemdev.compe.activity.EditProfileActivity
+import com.jolemdev.compe.activity.LoginActivity
 
 import android.content.Intent
 import android.os.Bundle
@@ -108,3 +113,5 @@ class ProfileFragment : Fragment() {
         q.add(stringRequest)
     }
 }
+
+

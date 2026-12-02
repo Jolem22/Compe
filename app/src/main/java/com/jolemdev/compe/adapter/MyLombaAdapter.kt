@@ -1,4 +1,7 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.adapter
+
+import com.jolemdev.compe.activity.EditLombaActivity
+import com.jolemdev.compe.model.Lomba
 
 import android.content.Context
 import android.content.Intent
@@ -100,3 +103,4 @@ class MyLombaAdapter(
 
     override fun getItemCount() = listLomba.size
 }
+

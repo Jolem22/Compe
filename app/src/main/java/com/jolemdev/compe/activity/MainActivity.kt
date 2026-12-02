@@ -1,4 +1,10 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.activity
+
+import com.jolemdev.compe.R
+import com.jolemdev.compe.adapter.ViewPagerAdapter
+import com.jolemdev.compe.fragment.HomeFragment
+import com.jolemdev.compe.fragment.ProfileFragment
+import com.jolemdev.compe.fragment.ScheduleFragment
 
 import android.content.Intent
 import android.os.Bundle
@@ -45,3 +51,5 @@ class MainActivity : AppCompatActivity() {
 
     }
 }
+
+

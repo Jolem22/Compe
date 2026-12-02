@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bgbirutua"
-    tools:context=".RegisterActivity">
+    tools:context=".activity.RegisterActivity">
 
     <EditText
         android:id="@+id/ptxtLinkPPReg"
@@ -232,3 +232,4 @@
         app:layout_constraintTop_toBottomOf="@+id/lblPasswordReg" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+

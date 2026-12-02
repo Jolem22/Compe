@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bgbirutua"
-    tools:context=".ScheduleFragment">
+    tools:context=".fragment.ScheduleFragment">
 
     <TextView
         android:id="@+id/txtBookmark"
@@ -55,3 +55,4 @@
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+

@@ -15,7 +15,7 @@
         android:theme="@style/Theme.Compe"
         android:usesCleartextTraffic="true">
         <activity
-            android:name=".MainActivity"
+            android:name=".activity.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -23,7 +23,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".LoginActivity"
+            android:name=".activity.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -38,39 +38,41 @@
             android:resource="@array/preloaded_fonts" />
 
         <activity
-            android:name=".RegisterActivity"
+            android:name=".activity.RegisterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".TambahLombaActivity"
+            android:name=".activity.TambahLombaActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".EditPanitiaActivity"
+            android:name=".activity.EditPanitiaActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".EditLombaActivity"
+            android:name=".activity.EditLombaActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".DaftarEventActivity"
+            android:name=".activity.DaftarEventActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".TambahPanitiaActivity"
+            android:name=".activity.TambahPanitiaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".EditProfileActivity"
+            android:name=".activity.EditProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".DetailLombaActivity"
+            android:name=".activity.DetailLombaActivity"
             android:exported="false" />
         <activity
-            android:name=".DetailPanitiaActivity"
+            android:name=".activity.DetailPanitiaActivity"
             android:exported="false" />
     </application>
 
 </manifest>
+
+

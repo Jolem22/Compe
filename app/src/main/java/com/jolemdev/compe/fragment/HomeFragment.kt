@@ -1,4 +1,13 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.fragment
+
+import com.jolemdev.compe.R
+import com.jolemdev.compe.adapter.LombaAdapter
+import com.jolemdev.compe.adapter.PanitiaAdapter
+
+import com.jolemdev.compe.activity.TambahLombaActivity
+import com.jolemdev.compe.activity.TambahPanitiaActivity
+import com.jolemdev.compe.model.Lomba
+import com.jolemdev.compe.model.Panitia
 
 import android.content.Intent
 import android.os.Bundle
@@ -190,3 +199,4 @@ class HomeFragment : Fragment() {
         q.add(stringRequest)
     }
 }
+

@@ -1,4 +1,9 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.activity
+
+import com.jolemdev.compe.adapter.MyLombaAdapter
+import com.jolemdev.compe.adapter.MyPanitiaAdapter
+import com.jolemdev.compe.model.Lomba
+import com.jolemdev.compe.model.Panitia
 
 import android.os.Bundle
 import android.util.Log
@@ -120,3 +125,4 @@ class DaftarEventActivity : AppCompatActivity() {
         q.add(stringRequest)
     }
 }
+

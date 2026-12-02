@@ -1,4 +1,7 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.adapter
+
+import com.jolemdev.compe.activity.DetailPanitiaActivity
+import com.jolemdev.compe.model.Panitia
 
 import android.content.Intent
 import android.view.LayoutInflater
@@ -38,3 +41,4 @@ class PanitiaAdapter(val panitiaList: ArrayList<Panitia>) : RecyclerView.Adapter
         return panitiaList.size
     }
 }
+

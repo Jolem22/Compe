@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="compe_primary">#B7C7FF</color>
+    <color name="compe_on_primary">#0B1F5C</color>
+    <color name="compe_primary_container">#2A4AA8</color>
+    <color name="compe_on_primary_container">#DBE4FF</color>
+    <color name="compe_secondary">#E8C95A</color>
+    <color name="compe_on_secondary">#3A2E00</color>
+    <color name="compe_secondary_container">#5A4700</color>
+    <color name="compe_on_secondary_container">#FFF1C2</color>
+    <color name="compe_surface">#121316</color>
+    <color name="compe_on_surface">#E4E2E6</color>
+    <color name="compe_error">#F2B8B5</color>
+
+    <color name="text_secondary">#B0B0B0</color>
+</resources>

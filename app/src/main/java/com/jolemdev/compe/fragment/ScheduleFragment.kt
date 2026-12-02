@@ -1,4 +1,6 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.fragment
+
+import com.jolemdev.compe.R
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -56,3 +58,5 @@ class ScheduleFragment : Fragment() {
             }
     }
 }
+
+

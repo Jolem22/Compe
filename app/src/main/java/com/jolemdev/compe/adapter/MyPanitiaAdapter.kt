@@ -1,4 +1,7 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.adapter
+
+import com.jolemdev.compe.activity.EditPanitiaActivity
+import com.jolemdev.compe.model.Panitia
 
 import android.content.Context
 import android.content.Intent
@@ -98,3 +101,4 @@ class MyPanitiaAdapter(
 
     override fun getItemCount() = listPanitia.size
 }
+

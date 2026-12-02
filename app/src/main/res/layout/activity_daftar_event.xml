@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bgbirutua"
-    tools:context=".DaftarEventActivity">
+    tools:context=".activity.DaftarEventActivity">
 
     <TextView
         android:id="@+id/txtDaftarEvent"
@@ -82,3 +82,4 @@
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+

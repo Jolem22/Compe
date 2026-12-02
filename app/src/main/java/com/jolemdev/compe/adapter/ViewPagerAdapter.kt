@@ -1,4 +1,4 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.adapter
 
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
@@ -12,3 +12,5 @@ class ViewPagerAdapter(val activity: AppCompatActivity, val fragments: ArrayList
 
     override fun getItemCount() = fragments.size
 }
+
+

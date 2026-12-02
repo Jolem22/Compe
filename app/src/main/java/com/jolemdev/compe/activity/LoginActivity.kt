@@ -1,4 +1,4 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.activity
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
@@ -75,3 +75,5 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 }
+
+

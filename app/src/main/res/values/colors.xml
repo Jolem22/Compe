@@ -2,6 +2,20 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Palet Compe: biru navy (utama) dan emas (aksen), sesuai latar bgbirutua dan kartu emas -->
+    <color name="compe_primary">#1E3A8A</color>
+    <color name="compe_on_primary">#FFFFFF</color>
+    <color name="compe_primary_container">#DBE4FF</color>
+    <color name="compe_on_primary_container">#0B1F5C</color>
+    <color name="compe_secondary">#D4AF37</color>
+    <color name="compe_on_secondary">#3A2E00</color>
+    <color name="compe_secondary_container">#FFF1C2</color>
+    <color name="compe_on_secondary_container">#3A2E00</color>
+    <color name="compe_surface">#FFFFFF</color>
+    <color name="compe_on_surface">#1B1B1F</color>
+    <color name="compe_error">#B3261E</color>
+
+    <!-- Teks sekunder (label kecil) -->
     <color name="text_secondary">#757575</color>
 </resources>
-

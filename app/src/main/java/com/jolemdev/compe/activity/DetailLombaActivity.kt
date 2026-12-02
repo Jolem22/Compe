@@ -1,4 +1,6 @@
-package com.jolemdev.compe
+package com.jolemdev.compe.activity
+
+import com.jolemdev.compe.model.Lomba
 
 import android.content.Intent
 import android.net.Uri
