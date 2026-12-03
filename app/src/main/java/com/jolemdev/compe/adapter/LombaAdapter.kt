@@ -17,7 +17,7 @@ import com.jolemdev.compe.model.Lomba
 import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
-class LombaAdapter(val lombaList: ArrayList<Lomba>, val userId: Int = 1, val onBookmarkChanged: (() -> Unit)? = null)
+class LombaAdapter(val lombaList: ArrayList<Lomba>, val userId: Int = 1, val listener: OnRefreshListener)
     : RecyclerView.Adapter<LombaAdapter.LombaViewHolder>() {
 
     class LombaViewHolder(val binding: CardLombaBinding) : RecyclerView.ViewHolder(binding.root)
@@ -44,7 +44,7 @@ class LombaAdapter(val lombaList: ArrayList<Lomba>, val userId: Int = 1, val onB
 
         holder.binding.btnDetailsLomba.setOnClickListener {
             val intent = Intent(it.context, DetailLombaActivity::class.java)
-            intent.putExtra("EXTRA_LOMBA", lomba)
+            intent.putExtra(DetailLombaActivity.EXTRA_LOMBA, lomba)
             it.context.startActivity(intent)
         }
     }
@@ -60,7 +60,7 @@ class LombaAdapter(val lombaList: ArrayList<Lomba>, val userId: Int = 1, val onB
                 val obj = JSONObject(it)
                 Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
                 if (obj.getString("result") == "OK") {
-                    onBookmarkChanged?.invoke()
+                    listener.onRefresh()
                 }
             },
             Response.ErrorListener {

@@ -16,6 +16,16 @@ import org.json.JSONObject
 
 class EditProfileActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditProfileBinding
+
+    companion object {
+        const val EXTRA_USER_ID = "user_id"
+        const val EXTRA_NRP = "nrp"
+        const val EXTRA_USERNAME = "username"
+        const val EXTRA_EMAIL = "email"
+        const val EXTRA_JURUSAN = "jurusan"
+        const val EXTRA_JENIS_KELAMIN = "jenis_kelamin"
+        const val EXTRA_PHOTO = "photo_profile"
+    }
     private var userId: Int = 1
     private val baseUrl = "http://10.0.2.2/uas_nmp"
 
@@ -44,12 +54,12 @@ class EditProfileActivity : AppCompatActivity() {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spnEditJurusan.adapter = adapter
 
-        userId = intent.getIntExtra("user_id", 1)
-        binding.txtEditNrp.setText(intent.getStringExtra("nrp") ?: "")
-        binding.txtEditNama.setText(intent.getStringExtra("username") ?: "")
-        binding.txtEditEmail.setText(intent.getStringExtra("email") ?: "")
+        userId = intent.getIntExtra(EXTRA_USER_ID, 1)
+        binding.txtEditNrp.setText(intent.getStringExtra(EXTRA_NRP) ?: "")
+        binding.txtEditNama.setText(intent.getStringExtra(EXTRA_USERNAME) ?: "")
+        binding.txtEditEmail.setText(intent.getStringExtra(EXTRA_EMAIL) ?: "")
 
-        val photoUrl = intent.getStringExtra("photo_profile") ?: ""
+        val photoUrl = intent.getStringExtra(EXTRA_PHOTO) ?: ""
         binding.txtEditPhotoProfile.setText(photoUrl)
 
         if (photoUrl.isNotEmpty()) {
@@ -58,13 +68,13 @@ class EditProfileActivity : AppCompatActivity() {
                 .into(binding.imgEditAvatar)
         }
 
-        val jurusanSaatIni = intent.getStringExtra("jurusan") ?: ""
+        val jurusanSaatIni = intent.getStringExtra(EXTRA_JURUSAN) ?: ""
         val pos = daftarJurusan.indexOf(jurusanSaatIni)
         if (pos >= 0) {
             binding.spnEditJurusan.setSelection(pos)
         }
 
-        val jk = intent.getStringExtra("jenis_kelamin") ?: ""
+        val jk = intent.getStringExtra(EXTRA_JENIS_KELAMIN) ?: ""
         if (jk == "Laki-laki") {
             binding.rbLakiLaki.isChecked = true
         } else if (jk == "Perempuan") {
@@ -139,5 +149,6 @@ class EditProfileActivity : AppCompatActivity() {
         queue.add(stringRequest)
     }
 }
+
 
 

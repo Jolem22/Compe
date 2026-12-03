@@ -25,7 +25,7 @@ class TambahPanitiaActivity : AppCompatActivity() {
         binding = ActivityTambahPanitiaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        userId=intent.getIntExtra("USER_ID", 1)
+        userId=intent.getIntExtra(LoginActivity.USER_ID, 1)
 
         binding.txtDeadline.setOnClickListener {
             showDatePicker(binding.txtDeadline)
@@ -127,4 +127,5 @@ class TambahPanitiaActivity : AppCompatActivity() {
     }
 
 }
+
 

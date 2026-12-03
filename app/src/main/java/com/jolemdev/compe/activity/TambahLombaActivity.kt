@@ -28,7 +28,7 @@ class TambahLombaActivity : AppCompatActivity() {
         binding = ActivityTambahLombaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        userId = intent.getIntExtra("USER_ID", 1)
+        userId = intent.getIntExtra(LoginActivity.USER_ID, 1)
 
         val daftarTingkat = arrayOf("Internal", "Nasional", "Internasional")
         val adapter = ArrayAdapter(
@@ -136,5 +136,6 @@ class TambahLombaActivity : AppCompatActivity() {
 
 
 }
+
 
 

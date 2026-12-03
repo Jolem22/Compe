@@ -1,6 +1,7 @@
 package com.jolemdev.compe.fragment
 
-import android.content.Context
+import com.jolemdev.compe.activity.LoginActivity
+
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -17,6 +18,7 @@ import com.google.android.material.tabs.TabLayout
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.jolemdev.compe.adapter.LombaAdapter
+import com.jolemdev.compe.adapter.OnRefreshListener
 import com.jolemdev.compe.adapter.PanitiaAdapter
 import com.jolemdev.compe.databinding.FragmentBookmarkBinding
 import com.jolemdev.compe.model.Lomba
@@ -35,8 +37,7 @@ class BookmarkFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val sharedPref = requireActivity().getSharedPreferences("USER_SESSION", Context.MODE_PRIVATE)
-        userId = requireActivity().intent.getIntExtra("USER_ID", 1)
+        userId = requireActivity().intent.getIntExtra(LoginActivity.USER_ID, 1)
 
         binding.recViewBookmark.layoutManager = LinearLayoutManager(requireContext())
 
@@ -80,11 +81,17 @@ class BookmarkFragment : Fragment() {
 
                     binding.txtEmptyBookmark.visibility = View.GONE
                     binding.recViewBookmark.visibility = View.VISIBLE
-                    binding.recViewBookmark.adapter = LombaAdapter(listLomba, userId) {
-                        loadBookmarkLomba()
-                    }
+                    binding.recViewBookmark.adapter = LombaAdapter(listLomba, userId, object : OnRefreshListener {
+                        override fun onRefresh() {
+                            loadBookmarkLomba()
+                        }
+                    })
                 } else {
-                    binding.recViewBookmark.adapter = LombaAdapter(arrayListOf(), userId)
+                    binding.recViewBookmark.adapter = LombaAdapter(arrayListOf(), userId, object : OnRefreshListener {
+                        override fun onRefresh() {
+                            // Tidak ada yang perlu dimuat ulang di sini
+                        }
+                    })
                     binding.recViewBookmark.visibility = View.GONE
                     binding.txtEmptyBookmark.text = "Belum ada lomba yang di-bookmark"
                     binding.txtEmptyBookmark.visibility = View.VISIBLE
@@ -120,11 +127,17 @@ class BookmarkFragment : Fragment() {
 
                     binding.txtEmptyBookmark.visibility = View.GONE
                     binding.recViewBookmark.visibility = View.VISIBLE
-                    binding.recViewBookmark.adapter = PanitiaAdapter(listPanitia, userId) {
-                        loadBookmarkPanitia()
-                    }
+                    binding.recViewBookmark.adapter = PanitiaAdapter(listPanitia, userId, object : OnRefreshListener {
+                        override fun onRefresh() {
+                            loadBookmarkPanitia()
+                        }
+                    })
                 } else {
-                    binding.recViewBookmark.adapter = PanitiaAdapter(arrayListOf(), userId)
+                    binding.recViewBookmark.adapter = PanitiaAdapter(arrayListOf(), userId, object : OnRefreshListener {
+                        override fun onRefresh() {
+                            // Tidak ada yang perlu dimuat ulang di sini
+                        }
+                    })
                     binding.recViewBookmark.visibility = View.GONE
                     binding.txtEmptyBookmark.text = "Belum ada kepanitiaan yang di-bookmark"
                     binding.txtEmptyBookmark.visibility = View.VISIBLE
@@ -145,3 +158,4 @@ class BookmarkFragment : Fragment() {
     }
 
 }
+

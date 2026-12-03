@@ -21,7 +21,7 @@ import org.json.JSONObject
 
 class MyLombaAdapter(
     val listLomba: ArrayList<Lomba>,
-    val onRefresh: () -> Unit
+    val listener: OnRefreshListener
 ) : RecyclerView.Adapter<MyLombaAdapter.LombaViewHolder>() {
 
     class LombaViewHolder(val binding: CardMyeventBinding) : RecyclerView.ViewHolder(binding.root)
@@ -44,19 +44,8 @@ class MyLombaAdapter(
         }
 
         holder.binding.btnEditMyEventLomba.setOnClickListener {
-            val lomba = listLomba[position]
             val intent = Intent(it.context, EditLombaActivity::class.java)
-            intent.putExtra("id", lomba.id)
-            intent.putExtra("judul", lomba.judul)
-            intent.putExtra("tingkat", lomba.tingkat)
-            intent.putExtra("deskripsi", lomba.deskripsi)
-            intent.putExtra("is_berkelompok", lomba.is_berkelompok)
-            intent.putExtra("deadline", lomba.deadline)
-            intent.putExtra("link_sumber", lomba.link_sumber)
-            intent.putExtra("link_pendaftaran", lomba.link_pendaftaran)
-            intent.putExtra("kontak_telp", lomba.kontak_telp)
-            intent.putExtra("kontak_email", lomba.kontak_email)
-            intent.putExtra("image_url", lomba.image_url)
+            intent.putExtra(EditLombaActivity.EXTRA_LOMBA, listLomba[position])
             it.context.startActivity(intent)
         }
 
@@ -83,7 +72,7 @@ class MyLombaAdapter(
                 val obj = JSONObject(it)
                 if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
                     Toast.makeText(context, "Lomba berhasil dihapus", Toast.LENGTH_SHORT).show()
-                    onRefresh()
+                    listener.onRefresh()
                 } else {
                     Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
                 }
@@ -103,4 +92,5 @@ class MyLombaAdapter(
 
     override fun getItemCount() = listLomba.size
 }
+
 

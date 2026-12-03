@@ -34,23 +34,23 @@ class ProfileFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        userId = requireActivity().intent.getIntExtra("USER_ID", 1)
+        userId = requireActivity().intent.getIntExtra(LoginActivity.USER_ID, 1)
 
         binding.btnDaftarEvent.setOnClickListener {
             val intent = Intent(requireContext(), DaftarEventActivity::class.java)
-            intent.putExtra("USER_ID", userId)
+            intent.putExtra(LoginActivity.USER_ID, userId)
             startActivity(intent)
         }
 
         binding.btnEditProfil.setOnClickListener {
             val intent = Intent(requireContext(), EditProfileActivity::class.java)
-            intent.putExtra("user_id", userId)
-            intent.putExtra("nrp", binding.txtNrp.text.toString())
-            intent.putExtra("username", binding.txtNama.text.toString())
-            intent.putExtra("jurusan", binding.txtJurusan.text.toString())
-            intent.putExtra("jenis_kelamin", binding.txtJenisKelamin.text.toString())
-            intent.putExtra("email", binding.txtEmail.text.toString())
-            intent.putExtra("photo_profile", currentPhotoUrl)
+            intent.putExtra(EditProfileActivity.EXTRA_USER_ID, userId)
+            intent.putExtra(EditProfileActivity.EXTRA_NRP, binding.txtNrp.text.toString())
+            intent.putExtra(EditProfileActivity.EXTRA_USERNAME, binding.txtNama.text.toString())
+            intent.putExtra(EditProfileActivity.EXTRA_JURUSAN, binding.txtJurusan.text.toString())
+            intent.putExtra(EditProfileActivity.EXTRA_JENIS_KELAMIN, binding.txtJenisKelamin.text.toString())
+            intent.putExtra(EditProfileActivity.EXTRA_EMAIL, binding.txtEmail.text.toString())
+            intent.putExtra(EditProfileActivity.EXTRA_PHOTO, currentPhotoUrl)
             startActivity(intent)
         }
 
@@ -112,5 +112,6 @@ class ProfileFragment : Fragment() {
         q.add(stringRequest)
     }
 }
+
 
 

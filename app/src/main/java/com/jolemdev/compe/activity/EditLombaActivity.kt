@@ -1,5 +1,7 @@
 package com.jolemdev.compe.activity
 
+import com.jolemdev.compe.model.Lomba
+
 import com.jolemdev.compe.R
 
 import android.app.DatePickerDialog
@@ -22,6 +24,10 @@ import java.util.Locale
 class EditLombaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditLombaBinding
     private var lombaId: Int = -1
+
+    companion object {
+        const val EXTRA_LOMBA = "EXTRA_LOMBA"
+    }
 
     private val daftarTingkat = arrayOf("Internal", "Nasional", "Internasional")
 
@@ -54,24 +60,23 @@ class EditLombaActivity : AppCompatActivity() {
     }
 
     private fun isiDataAwal() {
-        lombaId = intent.getIntExtra("id", -1)
-        binding.txtEditNamaLomba.setText(intent.getStringExtra("judul") ?: "")
-        binding.txtEditDeskripsiLomba.setText(intent.getStringExtra("deskripsi") ?: "")
-        binding.txtEditDeadlineLomba.setText(intent.getStringExtra("deadline") ?: "")
-        binding.txtEditLinkSumberLomba.setText(intent.getStringExtra("link_sumber") ?: "")
-        binding.txtEditLinkPendaftaranLomba.setText(intent.getStringExtra("link_pendaftaran") ?: "")
-        binding.txtEditKontakTelpLomba.setText(intent.getStringExtra("kontak_telp") ?: "")
-        binding.txtEditKontakEmailLomba.setText(intent.getStringExtra("kontak_email") ?: "")
-        binding.txtEditImageUrlLomba.setText(intent.getStringExtra("image_url") ?: "")
+        val lomba = intent.getSerializableExtra(EXTRA_LOMBA) as Lomba
+        lombaId = lomba.id
+        binding.txtEditNamaLomba.setText(lomba.judul)
+        binding.txtEditDeskripsiLomba.setText(lomba.deskripsi)
+        binding.txtEditDeadlineLomba.setText(lomba.deadline)
+        binding.txtEditLinkSumberLomba.setText(lomba.link_sumber)
+        binding.txtEditLinkPendaftaranLomba.setText(lomba.link_pendaftaran)
+        binding.txtEditKontakTelpLomba.setText(lomba.kontak_telp)
+        binding.txtEditKontakEmailLomba.setText(lomba.kontak_email)
+        binding.txtEditImageUrlLomba.setText(lomba.image_url)
 
-        val tingkat = intent.getStringExtra("tingkat") ?: ""
-        val posisi = daftarTingkat.indexOf(tingkat)
+        val posisi = daftarTingkat.indexOf(lomba.tingkat)
         if (posisi >= 0) {
             binding.spnEditTingkatLomba.setSelection(posisi)
         }
 
-        val isBerkelompok = intent.getIntExtra("is_berkelompok", 0)
-        binding.cbEditBerkelompok.isChecked = (isBerkelompok == 1)
+        binding.cbEditBerkelompok.isChecked = (lomba.is_berkelompok == 1)
     }
 
     private fun showDatePicker(targetEditText: EditText) {
@@ -149,5 +154,6 @@ class EditLombaActivity : AppCompatActivity() {
         q.add(stringRequest)
     }
 }
+
 
 

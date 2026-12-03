@@ -2,6 +2,7 @@ package com.jolemdev.compe.activity
 
 import com.jolemdev.compe.adapter.MyLombaAdapter
 import com.jolemdev.compe.adapter.MyPanitiaAdapter
+import com.jolemdev.compe.adapter.OnRefreshListener
 import com.jolemdev.compe.model.Lomba
 import com.jolemdev.compe.model.Panitia
 
@@ -31,7 +32,7 @@ class DaftarEventActivity : AppCompatActivity() {
         binding = ActivityDaftarEventBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        userId = intent.getIntExtra("USER_ID", 1)
+        userId = intent.getIntExtra(LoginActivity.USER_ID, 1)
 
         binding.btnBackDaftarEvent.setOnClickListener { finish() }
         binding.txtBackDaftarEvent.setOnClickListener { finish() }
@@ -71,14 +72,23 @@ class DaftarEventActivity : AppCompatActivity() {
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                var lombas = ArrayList<Lomba>()
-                if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
-                    val data = obj.getJSONArray("data")
-                    val sType = object : TypeToken<List<Lomba>>() {}.type
-                    lombas = Gson().fromJson(data.toString(), sType) as ArrayList<Lomba>
+                try {
+                    val obj = JSONObject(it)
+                    var lombas = ArrayList<Lomba>()
+                    if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
+                        val data = obj.getJSONArray("data")
+                        val sType = object : TypeToken<List<Lomba>>() {}.type
+                        lombas = Gson().fromJson(data.toString(), sType) as ArrayList<Lomba>
+                    }
+                    binding.rvDaftarEvent.adapter = MyLombaAdapter(lombas, object : OnRefreshListener {
+                        override fun onRefresh() {
+                            loadDataLomba()
+                        }
+                    })
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(this, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
-                binding.rvDaftarEvent.adapter = MyLombaAdapter(lombas) { loadDataLomba() }
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
@@ -102,14 +112,23 @@ class DaftarEventActivity : AppCompatActivity() {
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                var panitias = ArrayList<Panitia>()
-                if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
-                    val data = obj.getJSONArray("data")
-                    val sType = object : TypeToken<List<Panitia>>() {}.type
-                    panitias = Gson().fromJson(data.toString(), sType) as ArrayList<Panitia>
+                try {
+                    val obj = JSONObject(it)
+                    var panitias = ArrayList<Panitia>()
+                    if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
+                        val data = obj.getJSONArray("data")
+                        val sType = object : TypeToken<List<Panitia>>() {}.type
+                        panitias = Gson().fromJson(data.toString(), sType) as ArrayList<Panitia>
+                    }
+                    binding.rvDaftarEvent.adapter = MyPanitiaAdapter(panitias, object : OnRefreshListener {
+                        override fun onRefresh() {
+                            loadDataPanitia()
+                        }
+                    })
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(this, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
-                binding.rvDaftarEvent.adapter = MyPanitiaAdapter(panitias) { loadDataPanitia() }
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
@@ -125,4 +144,5 @@ class DaftarEventActivity : AppCompatActivity() {
         q.add(stringRequest)
     }
 }
+
 

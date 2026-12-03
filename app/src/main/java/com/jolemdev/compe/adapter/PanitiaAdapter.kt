@@ -17,7 +17,7 @@ import com.jolemdev.compe.model.Panitia
 import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
-class PanitiaAdapter(val panitiaList: ArrayList<Panitia>, val userId: Int = 1, val onBookmarkChanged: (() -> Unit)? = null)
+class PanitiaAdapter(val panitiaList: ArrayList<Panitia>, val userId: Int = 1, val listener: OnRefreshListener)
     : RecyclerView.Adapter<PanitiaAdapter.PanitiaViewHolder>() {
 
     class PanitiaViewHolder(val binding: CardPanitiaBinding) : RecyclerView.ViewHolder(binding.root)
@@ -44,7 +44,7 @@ class PanitiaAdapter(val panitiaList: ArrayList<Panitia>, val userId: Int = 1, v
 
         holder.binding.btnDetailsPanitia.setOnClickListener {
             val intent = Intent(it.context, DetailPanitiaActivity::class.java)
-            intent.putExtra("EXTRA_PANITIA", panitia)
+            intent.putExtra(DetailPanitiaActivity.EXTRA_PANITIA, panitia)
             it.context.startActivity(intent)
         }
     }
@@ -60,7 +60,7 @@ class PanitiaAdapter(val panitiaList: ArrayList<Panitia>, val userId: Int = 1, v
                 val obj = JSONObject(it)
                 Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
                 if (obj.getString("result") == "OK") {
-                    onBookmarkChanged?.invoke()
+                    listener.onRefresh()
                 }
             },
             Response.ErrorListener {
@@ -85,3 +85,4 @@ class PanitiaAdapter(val panitiaList: ArrayList<Panitia>, val userId: Int = 1, v
 
 
 }
+

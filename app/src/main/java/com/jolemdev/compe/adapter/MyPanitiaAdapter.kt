@@ -21,7 +21,7 @@ import org.json.JSONObject
 
 class MyPanitiaAdapter(
     val listPanitia: ArrayList<Panitia>,
-    val onRefresh: () -> Unit
+    val listener: OnRefreshListener
 ) : RecyclerView.Adapter<MyPanitiaAdapter.PanitiaViewHolder>() {
 
     class PanitiaViewHolder(val binding: CardMypanitiaBinding) : RecyclerView.ViewHolder(binding.root)
@@ -44,17 +44,8 @@ class MyPanitiaAdapter(
         }
 
         holder.binding.btnEditMyEventPanitia.setOnClickListener {
-            val panitia = listPanitia[position]
             val intent = Intent(it.context, EditPanitiaActivity::class.java)
-            intent.putExtra("id", panitia.id)
-            intent.putExtra("nama_acara", panitia.nama_acara)
-            intent.putExtra("deskripsi", panitia.deskripsi)
-            intent.putExtra("deadline", panitia.deadline)
-            intent.putExtra("tanggal_acara", panitia.tanggal_acara)
-            intent.putExtra("lokasi", panitia.lokasi)
-            intent.putExtra("kontak_telp", panitia.kontak_telp)
-            intent.putExtra("link_pendaftaran", panitia.link_pendaftaran)
-            intent.putExtra("image_url", panitia.image_url)
+            intent.putExtra(EditPanitiaActivity.EXTRA_PANITIA, listPanitia[position])
             it.context.startActivity(intent)
         }
 
@@ -81,7 +72,7 @@ class MyPanitiaAdapter(
                 val obj = JSONObject(it)
                 if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
                     Toast.makeText(context, "Kepanitiaan berhasil dihapus", Toast.LENGTH_SHORT).show()
-                    onRefresh()
+                    listener.onRefresh()
                 } else {
                     Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
                 }
@@ -101,4 +92,5 @@ class MyPanitiaAdapter(
 
     override fun getItemCount() = listPanitia.size
 }
+
 

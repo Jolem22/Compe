@@ -1,5 +1,7 @@
 package com.jolemdev.compe.activity
 
+import com.jolemdev.compe.model.Panitia
+
 import android.app.DatePickerDialog
 import android.os.Bundle
 import android.util.Log
@@ -19,6 +21,10 @@ import java.util.Locale
 class EditPanitiaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditPanitiaBinding
     private var panitiaId: Int = -1
+
+    companion object {
+        const val EXTRA_PANITIA = "EXTRA_PANITIA"
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,15 +51,16 @@ class EditPanitiaActivity : AppCompatActivity() {
     }
 
     private fun isiDataAwal() {
-        panitiaId = intent.getIntExtra("id", -1)
-        binding.txtEditNamaAcara.setText(intent.getStringExtra("nama_acara") ?: "")
-        binding.txtEditDeskripsi.setText(intent.getStringExtra("deskripsi") ?: "")
-        binding.txtEditDeadline.setText(intent.getStringExtra("deadline") ?: "")
-        binding.txtEditTanggalAcara.setText(intent.getStringExtra("tanggal_acara") ?: "")
-        binding.txtEditLokasi.setText(intent.getStringExtra("lokasi") ?: "")
-        binding.txtEditKontakTelp.setText(intent.getStringExtra("kontak_telp") ?: "")
-        binding.txtEditLinkPendaftaran.setText(intent.getStringExtra("link_pendaftaran") ?: "")
-        binding.txtEditImageUrl.setText(intent.getStringExtra("image_url") ?: "")
+        val panitia = intent.getSerializableExtra(EXTRA_PANITIA) as Panitia
+        panitiaId = panitia.id
+        binding.txtEditNamaAcara.setText(panitia.nama_acara)
+        binding.txtEditDeskripsi.setText(panitia.deskripsi)
+        binding.txtEditDeadline.setText(panitia.deadline)
+        binding.txtEditTanggalAcara.setText(panitia.tanggal_acara)
+        binding.txtEditLokasi.setText(panitia.lokasi)
+        binding.txtEditKontakTelp.setText(panitia.kontak_telp)
+        binding.txtEditLinkPendaftaran.setText(panitia.link_pendaftaran)
+        binding.txtEditImageUrl.setText(panitia.image_url)
     }
 
     private fun showDatePicker(targetEditText: EditText) {
@@ -127,5 +134,6 @@ class EditPanitiaActivity : AppCompatActivity() {
         q.add(stringRequest)
     }
 }
+
 
 

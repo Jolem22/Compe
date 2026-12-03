@@ -1,5 +1,7 @@
 package com.jolemdev.compe.fragment
 
+import com.jolemdev.compe.activity.LoginActivity
+
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -20,6 +22,7 @@ import com.jolemdev.compe.R
 import com.jolemdev.compe.activity.TambahLombaActivity
 import com.jolemdev.compe.activity.TambahPanitiaActivity
 import com.jolemdev.compe.adapter.LombaAdapter
+import com.jolemdev.compe.adapter.OnRefreshListener
 import com.jolemdev.compe.adapter.PanitiaAdapter
 import com.jolemdev.compe.databinding.FragmentHomeBinding
 import com.jolemdev.compe.model.Lomba
@@ -46,7 +49,7 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        userId = requireActivity().intent.getIntExtra("USER_ID", 1)
+        userId = requireActivity().intent.getIntExtra(LoginActivity.USER_ID, 1)
 
         binding.rvHomeEvents.layoutManager = LinearLayoutManager(activity)
 
@@ -77,11 +80,11 @@ class HomeFragment : Fragment() {
         binding.fabAdd.setOnClickListener {
             if (selectedTabPosition == 0) {
                 val intent = Intent(activity, TambahLombaActivity::class.java)
-                intent.putExtra("USER_ID", userId)
+                intent.putExtra(LoginActivity.USER_ID, userId)
                 startActivity(intent)
             } else {
                 val intent = Intent(activity, TambahPanitiaActivity::class.java)
-                intent.putExtra("USER_ID", userId)
+                intent.putExtra(LoginActivity.USER_ID, userId)
                 startActivity(intent)
             }
         }
@@ -115,7 +118,11 @@ class HomeFragment : Fragment() {
                 } else {
                     lombas = ArrayList()
                 }
-                binding.rvHomeEvents.adapter = LombaAdapter(lombas, userId)
+                binding.rvHomeEvents.adapter = LombaAdapter(lombas, userId, object : OnRefreshListener {
+                    override fun onRefresh() {
+                        // Tidak ada yang perlu dimuat ulang di sini
+                    }
+                })
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
@@ -147,7 +154,11 @@ class HomeFragment : Fragment() {
                 } else {
                     panitias = ArrayList()
                 }
-                binding.rvHomeEvents.adapter = PanitiaAdapter(panitias, userId)
+                binding.rvHomeEvents.adapter = PanitiaAdapter(panitias, userId, object : OnRefreshListener {
+                    override fun onRefresh() {
+                        // Tidak ada yang perlu dimuat ulang di sini
+                    }
+                })
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
