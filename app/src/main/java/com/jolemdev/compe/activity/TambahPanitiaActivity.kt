@@ -7,6 +7,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
+import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.jolemdev.compe.databinding.ActivityTambahPanitiaBinding
@@ -89,21 +90,20 @@ class TambahPanitiaActivity : AppCompatActivity() {
 
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
-            { response ->
+            Response.Listener<String> { response ->
                 Log.d("apiresult", response)
                 try {
                     val jsonObj = JSONObject(response)
                     Toast.makeText(this, jsonObj.getString("message"), Toast.LENGTH_SHORT).show()
                     if(jsonObj.getString("result") == "OK") {
-                        setResult(RESULT_OK)
                         finish()
                     }
                 } catch (e: Exception) {
                     Log.e("apiresult", e.message.toString())
-                    Toast.makeText(this, "Format respons server tidak valid", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
-            { error ->
+            Response.ErrorListener { error ->
                 Log.e("apiresult", error.message.toString())
                 Toast.makeText(this, "Gagal menyimpan: ${error.message}", Toast.LENGTH_SHORT).show()
             }
@@ -127,5 +127,3 @@ class TambahPanitiaActivity : AppCompatActivity() {
     }
 
 }
-
-

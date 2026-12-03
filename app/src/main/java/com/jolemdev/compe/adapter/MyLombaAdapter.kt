@@ -3,6 +3,7 @@ package com.jolemdev.compe.adapter
 import com.jolemdev.compe.activity.EditLombaActivity
 import com.jolemdev.compe.model.Lomba
 
+import com.jolemdev.compe.R
 import android.content.Context
 import android.content.Intent
 import android.util.Log
@@ -20,8 +21,7 @@ import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
 class MyLombaAdapter(
-    val listLomba: ArrayList<Lomba>,
-    val listener: OnRefreshListener
+    val listLomba: ArrayList<Lomba>
 ) : RecyclerView.Adapter<MyLombaAdapter.LombaViewHolder>() {
 
     class LombaViewHolder(val binding: CardMyeventBinding) : RecyclerView.ViewHolder(binding.root)
@@ -41,6 +41,8 @@ class MyLombaAdapter(
         if (listLomba[position].image_url.isNotEmpty()) {
             val url = listLomba[position].image_url
             Picasso.get().load(url).into(holder.binding.imgCardMyEventLomba)
+        } else {
+            holder.binding.imgCardMyEventLomba.setImageResource(R.drawable.ilpc)
         }
 
         holder.binding.btnEditMyEventLomba.setOnClickListener {
@@ -54,14 +56,14 @@ class MyLombaAdapter(
             dialog.setTitle("Hapus Lomba")
             dialog.setMessage("Apakah Anda yakin ingin menghapus '${listLomba[position].judul}'?")
             dialog.setPositiveButton("Ya") { _, _ ->
-                deleteLomba(it.context, listLomba[position].id)
+                deleteLomba(it.context, listLomba[position])
             }
             dialog.setNegativeButton("Batal", null)
             dialog.show()
         }
     }
 
-    private fun deleteLomba(context: Context, id: Int) {
+    private fun deleteLomba(context: Context, lomba: Lomba) {
         val q = Volley.newRequestQueue(context)
         val url = "http://10.0.2.2/uas_nmp/delete_lomba.php"
 
@@ -69,12 +71,18 @@ class MyLombaAdapter(
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
-                    Toast.makeText(context, "Lomba berhasil dihapus", Toast.LENGTH_SHORT).show()
-                    listener.onRefresh()
-                } else {
-                    Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                try {
+                    val obj = JSONObject(it)
+                    if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                        Toast.makeText(context, "Lomba berhasil dihapus", Toast.LENGTH_SHORT).show()
+                        listLomba.remove(lomba)
+                        notifyDataSetChanged()
+                    } else {
+                        Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(context, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
             Response.ErrorListener {
@@ -83,7 +91,7 @@ class MyLombaAdapter(
         ) {
             override fun getParams(): MutableMap<String, String> {
                 val params = HashMap<String, String>()
-                params["id"] = id.toString()
+                params["id"] = lomba.id.toString()
                 return params
             }
         }
@@ -92,5 +100,3 @@ class MyLombaAdapter(
 
     override fun getItemCount() = listLomba.size
 }
-
-

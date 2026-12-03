@@ -2,9 +2,11 @@ package com.jolemdev.compe.activity
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.jolemdev.compe.R
 import com.jolemdev.compe.databinding.ActivityRegisterBinding
 
 import android.util.Log
+import android.widget.ArrayAdapter
 import android.widget.Toast
 import com.android.volley.Request
 import com.android.volley.Response
@@ -19,21 +21,30 @@ class RegisterActivity : AppCompatActivity() {
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.rdoLakiReg.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) binding.rdoPerempuanReg.isChecked = false
-        }
-        binding.rdoPerempuanReg.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) binding.rdoLakiReg.isChecked = false
-        }
+        val adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            EditProfileActivity.DAFTAR_JURUSAN
+        )
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spnJurusanReg.adapter = adapter
 
         binding.btnRegisterReg.setOnClickListener {
-            val username = binding.ptxtUsernameReg.text.toString()
+            val username = binding.ptxtUsernameReg.text.toString().trim()
             val password = binding.editTextTextPassword.text.toString()
-            val nrp = binding.ptxtNRPReg.text.toString()
-            val jurusan = binding.ptxtJurusanReg.text.toString()
-            val email = binding.ptxtEmailReg.text.toString()
-            val linkpp = binding.ptxtLinkPPReg.text.toString()
-            val jenisKelamin = if (binding.rdoLakiReg.isChecked) "Laki-laki" else "Perempuan"
+            val nrp = binding.ptxtNRPReg.text.toString().trim()
+            val jurusan = binding.spnJurusanReg.selectedItem.toString()
+            val email = binding.ptxtEmailReg.text.toString().trim()
+            val linkpp = binding.ptxtLinkPPReg.text.toString().trim()
+            val jenisKelamin = when (binding.rgJenisKelaminReg.checkedRadioButtonId) {
+                R.id.rdoPerempuanReg -> "Perempuan"
+                else -> "Laki-laki"
+            }
+
+            if (nrp == "" || username == "" || email == "" || password == "") {
+                Toast.makeText(this, "NRP, Username, Email, dan Password wajib diisi", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
             val q = Volley.newRequestQueue(this)
             val url = "http://10.0.2.2/uas_nmp/register.php"
@@ -42,12 +53,17 @@ class RegisterActivity : AppCompatActivity() {
                 Request.Method.POST, url,
                 Response.Listener<String> {
                     Log.d("apiresult", it)
-                    val obj = JSONObject(it)
-                    if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
-                        Toast.makeText(this, "Register Berhasil!", Toast.LENGTH_SHORT).show()
-                        finish() // Kembali ke halaman Login
-                    } else {
-                        Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                    try {
+                        val obj = JSONObject(it)
+                        if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                            Toast.makeText(this, "Register Berhasil!", Toast.LENGTH_SHORT).show()
+                            finish()
+                        } else {
+                            Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                        }
+                    } catch (e: Exception) {
+                        Log.e("apiresult", e.message.toString())
+                        Toast.makeText(this, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                     }
                 },
                 Response.ErrorListener { error ->
@@ -71,5 +87,3 @@ class RegisterActivity : AppCompatActivity() {
         }
     }
 }
-
-

@@ -61,10 +61,8 @@ class DetailLombaActivity : AppCompatActivity() {
             return
         }
         val intent = Intent(Intent.ACTION_VIEW)
-        intent.data = Uri.parse(link)
+        val url = if (link.startsWith("http")) link else "https://$link"
+        intent.data = Uri.parse(url)
         startActivity(Intent.createChooser(intent, "Buka link dengan"))
     }
 }
-
-
-

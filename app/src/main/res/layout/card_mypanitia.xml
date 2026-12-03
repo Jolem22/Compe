@@ -116,10 +116,10 @@
                             android:id="@+id/btnHapusMyEventPanitia"
                             android:layout_width="wrap_content"
                             android:layout_height="48dp"
-                            android:backgroundTint="@color/compe_error"
+                            android:backgroundTint="?attr/colorError"
                             android:fontFamily="sans-serif-black"
                             android:text="HAPUS"
-                            android:textColor="@color/white" />
+                            android:textColor="?attr/colorOnError" />
 
                     </LinearLayout>
 

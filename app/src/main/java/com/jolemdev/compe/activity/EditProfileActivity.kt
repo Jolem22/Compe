@@ -8,6 +8,7 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
+import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.jolemdev.compe.databinding.ActivityEditProfileBinding
@@ -25,16 +26,8 @@ class EditProfileActivity : AppCompatActivity() {
         const val EXTRA_JURUSAN = "jurusan"
         const val EXTRA_JENIS_KELAMIN = "jenis_kelamin"
         const val EXTRA_PHOTO = "photo_profile"
-    }
-    private var userId: Int = 1
-    private val baseUrl = "http://10.0.2.2/uas_nmp"
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        binding = ActivityEditProfileBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        val daftarJurusan = arrayOf(
+        val DAFTAR_JURUSAN = arrayOf(
             "Teknik Informatika",
             "Sistem Informasi",
             "Teknik Industri",
@@ -45,11 +38,19 @@ class EditProfileActivity : AppCompatActivity() {
             "Hukum",
             "Farmasi"
         )
+    }
+    private var userId: Int = 1
+    private val baseUrl = "http://10.0.2.2/uas_nmp"
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityEditProfileBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         val adapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_item,
-            daftarJurusan
+            DAFTAR_JURUSAN
         )
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spnEditJurusan.adapter = adapter
@@ -69,7 +70,7 @@ class EditProfileActivity : AppCompatActivity() {
         }
 
         val jurusanSaatIni = intent.getStringExtra(EXTRA_JURUSAN) ?: ""
-        val pos = daftarJurusan.indexOf(jurusanSaatIni)
+        val pos = DAFTAR_JURUSAN.indexOf(jurusanSaatIni)
         if (pos >= 0) {
             binding.spnEditJurusan.setSelection(pos)
         }
@@ -96,7 +97,7 @@ class EditProfileActivity : AppCompatActivity() {
         val email = binding.txtEditEmail.text.toString().trim()
         val jurusan = binding.spnEditJurusan.selectedItem.toString()
         val photoProfile = binding.txtEditPhotoProfile.text.toString().trim()
-        val password = binding.txtEditPassword.text.toString().trim()
+        val password = binding.txtEditPassword.text.toString()
 
         val jenisKelamin = when (binding.rgEditJenisKelamin.checkedRadioButtonId) {
             R.id.rbLakiLaki -> "Laki-laki"
@@ -119,15 +120,20 @@ class EditProfileActivity : AppCompatActivity() {
 
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
-            { response ->
+            Response.Listener<String> { response ->
                 Log.d("apiresult", response)
-                val jsonObj = JSONObject(response)
-                Toast.makeText(this, jsonObj.getString("message"), Toast.LENGTH_SHORT).show()
-                if (jsonObj.getString("result") == "OK") {
-                    finish()
+                try {
+                    val jsonObj = JSONObject(response)
+                    Toast.makeText(this, jsonObj.getString("message"), Toast.LENGTH_SHORT).show()
+                    if (jsonObj.getString("result") == "OK") {
+                        finish()
+                    }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(this, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
-            { error ->
+            Response.ErrorListener { error ->
                 Log.e("apiresult", error.message.toString())
                 Toast.makeText(this, "Gagal menyimpan: ${error.message}", Toast.LENGTH_SHORT).show()
             }
@@ -149,6 +155,3 @@ class EditProfileActivity : AppCompatActivity() {
         queue.add(stringRequest)
     }
 }
-
-
-

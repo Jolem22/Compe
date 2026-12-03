@@ -31,7 +31,7 @@
             android:layout_gravity="center_horizontal"
             android:gravity="center"
             android:layout_marginTop="12dp"
-            android:text="Han Christian Gunawan"
+            tools:text="Han Christian Gunawan"
             android:textColor="#FFFFFF"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -61,7 +61,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="160424041"
+                    tools:text="160424041"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -83,7 +83,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Teknik Informatika"
+                    tools:text="Teknik Informatika"
                     android:textSize="16sp" />
 
                 <View
@@ -104,7 +104,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Laki-laki"
+                    tools:text="Laki-laki"
                     android:textSize="16sp" />
 
                 <View
@@ -125,7 +125,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="han@example.com"
+                    tools:text="han@example.com"
                     android:textSize="16sp" />
 
             </LinearLayout>
@@ -157,6 +157,3 @@
 
     </LinearLayout>
 </ScrollView>
-
-
-

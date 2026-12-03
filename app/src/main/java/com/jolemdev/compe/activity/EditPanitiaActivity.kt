@@ -94,8 +94,8 @@ class EditPanitiaActivity : AppCompatActivity() {
         val linkPendaftaran = binding.txtEditLinkPendaftaran.text.toString().trim()
         val imageUrl = binding.txtEditImageUrl.text.toString().trim()
 
-        if (namaAcara == "" || deadline == "") {
-            Toast.makeText(this, "Nama acara dan deadline wajib diisi", Toast.LENGTH_SHORT).show()
+        if (namaAcara == "" || deadline == "" || tanggalAcara == "") {
+            Toast.makeText(this, "Nama acara, deadline, dan tanggal acara wajib diisi", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -106,10 +106,15 @@ class EditPanitiaActivity : AppCompatActivity() {
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
-                if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
-                    finish()
+                try {
+                    val obj = JSONObject(it)
+                    Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                    if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                        finish()
+                    }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(this, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
             Response.ErrorListener {
@@ -134,6 +139,3 @@ class EditPanitiaActivity : AppCompatActivity() {
         q.add(stringRequest)
     }
 }
-
-
-

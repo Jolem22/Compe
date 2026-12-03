@@ -74,28 +74,33 @@ class ProfileFragment : Fragment() {
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
-                    val data = obj.getJSONObject("data")
-                    binding.txtNrp.text = data.getString("nrp")
-                    binding.txtNama.text = data.getString("username")
+                try {
+                    val obj = JSONObject(it)
+                    if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                        val data = obj.getJSONObject("data")
+                        binding.txtNrp.text = data.getString("nrp")
+                        binding.txtNama.text = data.getString("username")
 
-                    val jurusan = data.getString("jurusan")
-                    binding.txtJurusan.text = if (jurusan == "" || jurusan == "null") "-" else jurusan
+                        val jurusan = data.getString("jurusan")
+                        binding.txtJurusan.text = if (jurusan == "" || jurusan == "null") "-" else jurusan
 
-                    val jenisKelamin = data.getString("jenis_kelamin")
-                    binding.txtJenisKelamin.text = if (jenisKelamin == "" || jenisKelamin == "null") "-" else jenisKelamin
+                        val jenisKelamin = data.getString("jenis_kelamin")
+                        binding.txtJenisKelamin.text = if (jenisKelamin == "" || jenisKelamin == "null") "-" else jenisKelamin
 
-                    binding.txtEmail.text = data.getString("email")
+                        binding.txtEmail.text = data.getString("email")
 
-                    currentPhotoUrl = data.getString("photo_profile")
-                    if (currentPhotoUrl != "") {
-                        Picasso.get().load(currentPhotoUrl).into(binding.imgAvatar)
+                        currentPhotoUrl = data.getString("photo_profile")
+                        if (currentPhotoUrl != "") {
+                            Picasso.get().load(currentPhotoUrl).into(binding.imgAvatar)
+                        } else {
+                            binding.imgAvatar.setImageResource(R.drawable.baseline_person_24)
+                        }
                     } else {
-                        binding.imgAvatar.setImageResource(R.drawable.baseline_person_24)
+                        Toast.makeText(requireContext(), obj.getString("message"), Toast.LENGTH_SHORT).show()
                     }
-                } else {
-                    Toast.makeText(requireContext(), obj.getString("message"), Toast.LENGTH_SHORT).show()
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(activity, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
             Response.ErrorListener {
@@ -112,6 +117,3 @@ class ProfileFragment : Fragment() {
         q.add(stringRequest)
     }
 }
-
-
-

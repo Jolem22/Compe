@@ -16,8 +16,10 @@ import com.jolemdev.compe.databinding.CardLombaBinding
 import com.jolemdev.compe.model.Lomba
 import com.squareup.picasso.Picasso
 import org.json.JSONObject
+import com.jolemdev.compe.R
+import com.jolemdev.compe.fragment.BookmarkFragment
 
-class LombaAdapter(val lombaList: ArrayList<Lomba>, val userId: Int = 1, val listener: OnRefreshListener)
+class LombaAdapter(val lombaList: ArrayList<Lomba>, val userId: Int = 1, val fragment: BookmarkFragment? = null)
     : RecyclerView.Adapter<LombaAdapter.LombaViewHolder>() {
 
     class LombaViewHolder(val binding: CardLombaBinding) : RecyclerView.ViewHolder(binding.root)
@@ -36,6 +38,8 @@ class LombaAdapter(val lombaList: ArrayList<Lomba>, val userId: Int = 1, val lis
 
         if (lomba.image_url.isNotEmpty()) {
             Picasso.get().load(lomba.image_url).into(holder.binding.imageCardLomba)
+        } else {
+            holder.binding.imageCardLomba.setImageResource(R.drawable.ilpc)
         }
 
         holder.binding.btnMarkLomba.setOnClickListener {
@@ -57,10 +61,15 @@ class LombaAdapter(val lombaList: ArrayList<Lomba>, val userId: Int = 1, val lis
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
-                if (obj.getString("result") == "OK") {
-                    listener.onRefresh()
+                try {
+                    val obj = JSONObject(it)
+                    Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                    if (obj.getString("result") == "OK") {
+                        fragment?.loadBookmarkLomba()
+                    }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(context, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
             Response.ErrorListener {

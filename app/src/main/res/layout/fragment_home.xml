@@ -86,9 +86,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="20dp"
-        android:backgroundTint="#E4A123"
+        android:backgroundTint="@color/compe_secondary"
         android:text="Cari"
-        android:textColor="#3F51B5"
+        android:textColor="@color/compe_on_secondary"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@+id/txtHomeSearchBar"
         app:layout_constraintEnd_toEndOf="parent"
@@ -101,8 +101,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="20dp"
-        android:backgroundTint="#E4A123"
-        android:foregroundTint="#FFFFFF"
+        android:backgroundTint="@color/compe_secondary_container"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtHomeSearchBar">
@@ -110,9 +109,6 @@
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="#FFFFFF"
-            android:backgroundTint="#FFFFFF"
-            android:foregroundTint="#FFFFFF"
             android:text="Lomba" />
 
         <com.google.android.material.tabs.TabItem

@@ -16,8 +16,10 @@ import com.jolemdev.compe.databinding.CardPanitiaBinding
 import com.jolemdev.compe.model.Panitia
 import com.squareup.picasso.Picasso
 import org.json.JSONObject
+import com.jolemdev.compe.R
+import com.jolemdev.compe.fragment.BookmarkFragment
 
-class PanitiaAdapter(val panitiaList: ArrayList<Panitia>, val userId: Int = 1, val listener: OnRefreshListener)
+class PanitiaAdapter(val panitiaList: ArrayList<Panitia>, val userId: Int = 1, val fragment: BookmarkFragment? = null)
     : RecyclerView.Adapter<PanitiaAdapter.PanitiaViewHolder>() {
 
     class PanitiaViewHolder(val binding: CardPanitiaBinding) : RecyclerView.ViewHolder(binding.root)
@@ -36,6 +38,8 @@ class PanitiaAdapter(val panitiaList: ArrayList<Panitia>, val userId: Int = 1, v
 
         if (panitia.image_url.isNotEmpty()) {
             Picasso.get().load(panitia.image_url).into(holder.binding.imageCardPanitia)
+        } else {
+            holder.binding.imageCardPanitia.setImageResource(R.drawable.ilpc)
         }
 
         holder.binding.btnMarkPanitia.setOnClickListener {
@@ -57,10 +61,15 @@ class PanitiaAdapter(val panitiaList: ArrayList<Panitia>, val userId: Int = 1, v
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
-                if (obj.getString("result") == "OK") {
-                    listener.onRefresh()
+                try {
+                    val obj = JSONObject(it)
+                    Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                    if (obj.getString("result") == "OK") {
+                        fragment?.loadBookmarkPanitia()
+                    }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(context, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
             Response.ErrorListener {
@@ -85,4 +94,3 @@ class PanitiaAdapter(val panitiaList: ArrayList<Panitia>, val userId: Int = 1, v
 
 
 }
-

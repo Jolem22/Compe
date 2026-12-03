@@ -34,7 +34,7 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.btnLogin.setOnClickListener {
-            val username = binding.ptxtUsername.text.toString()
+            val username = binding.ptxtUsername.text.toString().trim()
             val password = binding.ptxtPassword.text.toString()
 
             val q = Volley.newRequestQueue(this)
@@ -44,26 +44,31 @@ class LoginActivity : AppCompatActivity() {
                 Request.Method.POST, url,
                 Response.Listener<String> {
                     Log.d("apiresult", it)
-                    val obj = JSONObject(it)
-                    if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
-                        val user = obj.getJSONObject("data")
+                    try {
+                        val obj = JSONObject(it)
+                        if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                            val user = obj.getJSONObject("data")
 
-                        val userId = user.getInt("id")
-                        val username = user.getString("username")
-                        val nrp = user.getString("nrp")
-                        val photoUrl = user.getString("photo_profile")
+                            val userId = user.getInt("id")
+                            val username = user.getString("username")
+                            val nrp = user.getString("nrp")
+                            val photoUrl = user.getString("photo_profile")
 
-                        Toast.makeText(this, "Login Berhasil!", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this, "Login Berhasil!", Toast.LENGTH_SHORT).show()
 
-                        val intent = Intent(this, MainActivity::class.java)
-                        intent.putExtra(USER_ID, userId)
-                        intent.putExtra(USERNAME, username)
-                        intent.putExtra(NRP, nrp)
-                        intent.putExtra(PHOTO, photoUrl)
-                        startActivity(intent)
-                        finish()
-                    } else {
-                        Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                            val intent = Intent(this, MainActivity::class.java)
+                            intent.putExtra(USER_ID, userId)
+                            intent.putExtra(USERNAME, username)
+                            intent.putExtra(NRP, nrp)
+                            intent.putExtra(PHOTO, photoUrl)
+                            startActivity(intent)
+                            finish()
+                        } else {
+                            Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                        }
+                    } catch (e: Exception) {
+                        Log.e("apiresult", e.message.toString())
+                        Toast.makeText(this, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                     }
                 },
                 Response.ErrorListener { error ->
@@ -82,6 +87,3 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 }
-
-
-

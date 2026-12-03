@@ -22,7 +22,6 @@ import com.jolemdev.compe.R
 import com.jolemdev.compe.activity.TambahLombaActivity
 import com.jolemdev.compe.activity.TambahPanitiaActivity
 import com.jolemdev.compe.adapter.LombaAdapter
-import com.jolemdev.compe.adapter.OnRefreshListener
 import com.jolemdev.compe.adapter.PanitiaAdapter
 import com.jolemdev.compe.databinding.FragmentHomeBinding
 import com.jolemdev.compe.model.Lomba
@@ -110,19 +109,20 @@ class HomeFragment : Fragment() {
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
-                    val data = obj.getJSONArray("data")
-                    val sType = object : TypeToken<List<Lomba>>() {}.type
-                    lombas = Gson().fromJson(data.toString(), sType) as ArrayList<Lomba>
-                } else {
-                    lombas = ArrayList()
-                }
-                binding.rvHomeEvents.adapter = LombaAdapter(lombas, userId, object : OnRefreshListener {
-                    override fun onRefresh() {
-                        // Tidak ada yang perlu dimuat ulang di sini
+                try {
+                    val obj = JSONObject(it)
+                    if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
+                        val data = obj.getJSONArray("data")
+                        val sType = object : TypeToken<List<Lomba>>() {}.type
+                        lombas = Gson().fromJson(data.toString(), sType) as ArrayList<Lomba>
+                    } else {
+                        lombas = ArrayList()
                     }
-                })
+                    binding.rvHomeEvents.adapter = LombaAdapter(lombas, userId)
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(activity, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
+                }
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
@@ -146,19 +146,20 @@ class HomeFragment : Fragment() {
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
-                    val data = obj.getJSONArray("data")
-                    val sType = object : TypeToken<List<Panitia>>() {}.type
-                    panitias = Gson().fromJson(data.toString(), sType) as ArrayList<Panitia>
-                } else {
-                    panitias = ArrayList()
-                }
-                binding.rvHomeEvents.adapter = PanitiaAdapter(panitias, userId, object : OnRefreshListener {
-                    override fun onRefresh() {
-                        // Tidak ada yang perlu dimuat ulang di sini
+                try {
+                    val obj = JSONObject(it)
+                    if (obj.getString("result") == "SUCCESS" || obj.getString("result") == "OK") {
+                        val data = obj.getJSONArray("data")
+                        val sType = object : TypeToken<List<Panitia>>() {}.type
+                        panitias = Gson().fromJson(data.toString(), sType) as ArrayList<Panitia>
+                    } else {
+                        panitias = ArrayList()
                     }
-                })
+                    binding.rvHomeEvents.adapter = PanitiaAdapter(panitias, userId)
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(activity, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
+                }
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
@@ -182,18 +183,23 @@ class HomeFragment : Fragment() {
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
-                    val data = obj.getJSONObject("data")
-                    binding.txtUsername.text = data.getString("username")
-                    binding.txtNRP.text = data.getString("nrp")
+                try {
+                    val obj = JSONObject(it)
+                    if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                        val data = obj.getJSONObject("data")
+                        binding.txtUsername.text = data.getString("username")
+                        binding.txtNRP.text = data.getString("nrp")
 
-                    val photoUrl = data.getString("photo_profile")
-                    if (photoUrl.isNotEmpty()) {
-                        Picasso.get().load(photoUrl).into(binding.imageViewProfile)
-                    } else {
-                        binding.imageViewProfile.setImageResource(R.drawable.baseline_person_24)
+                        val photoUrl = data.getString("photo_profile")
+                        if (photoUrl.isNotEmpty()) {
+                            Picasso.get().load(photoUrl).into(binding.imageViewProfile)
+                        } else {
+                            binding.imageViewProfile.setImageResource(R.drawable.baseline_person_24)
+                        }
                     }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(activity, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
             Response.ErrorListener {

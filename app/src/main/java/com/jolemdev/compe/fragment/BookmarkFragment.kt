@@ -18,7 +18,6 @@ import com.google.android.material.tabs.TabLayout
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.jolemdev.compe.adapter.LombaAdapter
-import com.jolemdev.compe.adapter.OnRefreshListener
 import com.jolemdev.compe.adapter.PanitiaAdapter
 import com.jolemdev.compe.databinding.FragmentBookmarkBinding
 import com.jolemdev.compe.model.Lomba
@@ -40,8 +39,6 @@ class BookmarkFragment : Fragment() {
         userId = requireActivity().intent.getIntExtra(LoginActivity.USER_ID, 1)
 
         binding.recViewBookmark.layoutManager = LinearLayoutManager(requireContext())
-
-        loadBookmarkLomba()
 
         binding.tabLayoutBookmark.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
@@ -65,7 +62,7 @@ class BookmarkFragment : Fragment() {
         }
     }
 
-    private fun loadBookmarkLomba() {
+    fun loadBookmarkLomba() {
         val q = Volley.newRequestQueue(requireContext())
         val url = "http://10.0.2.2/uas_nmp/get_bookmark_lomba.php"
 
@@ -73,28 +70,25 @@ class BookmarkFragment : Fragment() {
             Request.Method.POST, url,
             Response.Listener { response ->
                 Log.d("apiresult", response)
-                val obj = JSONObject(response)
-                if (obj.getString("result") == "SUCCESS") {
-                    val sType = object : TypeToken<ArrayList<Lomba>>() {}.type
-                    val listLomba: ArrayList<Lomba> =
-                        Gson().fromJson(obj.getJSONArray("data").toString(), sType)
+                try {
+                    val obj = JSONObject(response)
+                    if (obj.getString("result") == "SUCCESS") {
+                        val sType = object : TypeToken<ArrayList<Lomba>>() {}.type
+                        val listLomba: ArrayList<Lomba> =
+                            Gson().fromJson(obj.getJSONArray("data").toString(), sType)
 
-                    binding.txtEmptyBookmark.visibility = View.GONE
-                    binding.recViewBookmark.visibility = View.VISIBLE
-                    binding.recViewBookmark.adapter = LombaAdapter(listLomba, userId, object : OnRefreshListener {
-                        override fun onRefresh() {
-                            loadBookmarkLomba()
-                        }
-                    })
-                } else {
-                    binding.recViewBookmark.adapter = LombaAdapter(arrayListOf(), userId, object : OnRefreshListener {
-                        override fun onRefresh() {
-                            // Tidak ada yang perlu dimuat ulang di sini
-                        }
-                    })
-                    binding.recViewBookmark.visibility = View.GONE
-                    binding.txtEmptyBookmark.text = "Belum ada lomba yang di-bookmark"
-                    binding.txtEmptyBookmark.visibility = View.VISIBLE
+                        binding.txtEmptyBookmark.visibility = View.GONE
+                        binding.recViewBookmark.visibility = View.VISIBLE
+                        binding.recViewBookmark.adapter = LombaAdapter(listLomba, userId, this@BookmarkFragment)
+                    } else {
+                        binding.recViewBookmark.adapter = LombaAdapter(arrayListOf(), userId)
+                        binding.recViewBookmark.visibility = View.GONE
+                        binding.txtEmptyBookmark.text = "Belum ada lomba yang di-bookmark"
+                        binding.txtEmptyBookmark.visibility = View.VISIBLE
+                    }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(activity, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
             Response.ErrorListener { error ->
@@ -111,7 +105,7 @@ class BookmarkFragment : Fragment() {
         q.add(stringRequest)
     }
 
-    private fun loadBookmarkPanitia() {
+    fun loadBookmarkPanitia() {
         val q = Volley.newRequestQueue(requireContext())
         val url = "http://10.0.2.2/uas_nmp/get_bookmark_panitia.php"
 
@@ -119,28 +113,25 @@ class BookmarkFragment : Fragment() {
             Request.Method.POST, url,
             Response.Listener { response ->
                 Log.d("apiresult", response)
-                val obj = JSONObject(response)
-                if (obj.getString("result") == "SUCCESS") {
-                    val sType = object : TypeToken<ArrayList<Panitia>>() {}.type
-                    val listPanitia: ArrayList<Panitia> =
-                        Gson().fromJson(obj.getJSONArray("data").toString(), sType)
+                try {
+                    val obj = JSONObject(response)
+                    if (obj.getString("result") == "SUCCESS") {
+                        val sType = object : TypeToken<ArrayList<Panitia>>() {}.type
+                        val listPanitia: ArrayList<Panitia> =
+                            Gson().fromJson(obj.getJSONArray("data").toString(), sType)
 
-                    binding.txtEmptyBookmark.visibility = View.GONE
-                    binding.recViewBookmark.visibility = View.VISIBLE
-                    binding.recViewBookmark.adapter = PanitiaAdapter(listPanitia, userId, object : OnRefreshListener {
-                        override fun onRefresh() {
-                            loadBookmarkPanitia()
-                        }
-                    })
-                } else {
-                    binding.recViewBookmark.adapter = PanitiaAdapter(arrayListOf(), userId, object : OnRefreshListener {
-                        override fun onRefresh() {
-                            // Tidak ada yang perlu dimuat ulang di sini
-                        }
-                    })
-                    binding.recViewBookmark.visibility = View.GONE
-                    binding.txtEmptyBookmark.text = "Belum ada kepanitiaan yang di-bookmark"
-                    binding.txtEmptyBookmark.visibility = View.VISIBLE
+                        binding.txtEmptyBookmark.visibility = View.GONE
+                        binding.recViewBookmark.visibility = View.VISIBLE
+                        binding.recViewBookmark.adapter = PanitiaAdapter(listPanitia, userId, this@BookmarkFragment)
+                    } else {
+                        binding.recViewBookmark.adapter = PanitiaAdapter(arrayListOf(), userId)
+                        binding.recViewBookmark.visibility = View.GONE
+                        binding.txtEmptyBookmark.text = "Belum ada kepanitiaan yang di-bookmark"
+                        binding.txtEmptyBookmark.visibility = View.VISIBLE
+                    }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(activity, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
             Response.ErrorListener { error ->
@@ -158,4 +149,3 @@ class BookmarkFragment : Fragment() {
     }
 
 }
-

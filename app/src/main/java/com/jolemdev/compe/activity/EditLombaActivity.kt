@@ -2,8 +2,6 @@ package com.jolemdev.compe.activity
 
 import com.jolemdev.compe.model.Lomba
 
-import com.jolemdev.compe.R
-
 import android.app.DatePickerDialog
 import android.os.Bundle
 import android.util.Log
@@ -124,10 +122,15 @@ class EditLombaActivity : AppCompatActivity() {
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
-                if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
-                    finish()
+                try {
+                    val obj = JSONObject(it)
+                    Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                    if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                        finish()
+                    }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(this, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
             Response.ErrorListener {
@@ -154,6 +157,3 @@ class EditLombaActivity : AppCompatActivity() {
         q.add(stringRequest)
     }
 }
-
-
-

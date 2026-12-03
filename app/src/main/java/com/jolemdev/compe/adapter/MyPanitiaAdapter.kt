@@ -3,6 +3,7 @@ package com.jolemdev.compe.adapter
 import com.jolemdev.compe.activity.EditPanitiaActivity
 import com.jolemdev.compe.model.Panitia
 
+import com.jolemdev.compe.R
 import android.content.Context
 import android.content.Intent
 import android.util.Log
@@ -20,8 +21,7 @@ import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
 class MyPanitiaAdapter(
-    val listPanitia: ArrayList<Panitia>,
-    val listener: OnRefreshListener
+    val listPanitia: ArrayList<Panitia>
 ) : RecyclerView.Adapter<MyPanitiaAdapter.PanitiaViewHolder>() {
 
     class PanitiaViewHolder(val binding: CardMypanitiaBinding) : RecyclerView.ViewHolder(binding.root)
@@ -41,6 +41,8 @@ class MyPanitiaAdapter(
         if (listPanitia[position].image_url.isNotEmpty()) {
             val url = listPanitia[position].image_url
             Picasso.get().load(url).into(holder.binding.imgCardMyEventPanitia)
+        } else {
+            holder.binding.imgCardMyEventPanitia.setImageResource(R.drawable.ilpc)
         }
 
         holder.binding.btnEditMyEventPanitia.setOnClickListener {
@@ -54,14 +56,14 @@ class MyPanitiaAdapter(
             dialog.setTitle("Hapus Kepanitiaan")
             dialog.setMessage("Apakah Anda yakin ingin menghapus '${listPanitia[position].nama_acara}'?")
             dialog.setPositiveButton("Ya") { _, _ ->
-                deletePanitia(it.context, listPanitia[position].id)
+                deletePanitia(it.context, listPanitia[position])
             }
             dialog.setNegativeButton("Batal", null)
             dialog.show()
         }
     }
 
-    private fun deletePanitia(context: Context, id: Int) {
+    private fun deletePanitia(context: Context, panitia: Panitia) {
         val q = Volley.newRequestQueue(context)
         val url = "http://10.0.2.2/uas_nmp/delete_panitia.php"
 
@@ -69,12 +71,18 @@ class MyPanitiaAdapter(
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
-                    Toast.makeText(context, "Kepanitiaan berhasil dihapus", Toast.LENGTH_SHORT).show()
-                    listener.onRefresh()
-                } else {
-                    Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                try {
+                    val obj = JSONObject(it)
+                    if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
+                        Toast.makeText(context, "Kepanitiaan berhasil dihapus", Toast.LENGTH_SHORT).show()
+                        listPanitia.remove(panitia)
+                        notifyDataSetChanged()
+                    } else {
+                        Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    Log.e("apiresult", e.message.toString())
+                    Toast.makeText(context, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }
             },
             Response.ErrorListener {
@@ -83,7 +91,7 @@ class MyPanitiaAdapter(
         ) {
             override fun getParams(): MutableMap<String, String> {
                 val params = HashMap<String, String>()
-                params["id"] = id.toString()
+                params["id"] = panitia.id.toString()
                 return params
             }
         }
@@ -92,5 +100,3 @@ class MyPanitiaAdapter(
 
     override fun getItemCount() = listPanitia.size
 }
-
-
