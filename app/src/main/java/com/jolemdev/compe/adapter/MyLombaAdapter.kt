@@ -56,14 +56,14 @@ class MyLombaAdapter(
             dialog.setTitle("Hapus Lomba")
             dialog.setMessage("Apakah Anda yakin ingin menghapus '${listLomba[position].judul}'?")
             dialog.setPositiveButton("Ya") { _, _ ->
-                deleteLomba(it.context, listLomba[position])
+                deleteLomba(it.context, listLomba[position], position)
             }
             dialog.setNegativeButton("Batal", null)
             dialog.show()
         }
     }
 
-    private fun deleteLomba(context: Context, lomba: Lomba) {
+    private fun deleteLomba(context: Context, lomba: Lomba, position: Int) {
         val q = Volley.newRequestQueue(context)
         val url = "http://10.0.2.2/uas_nmp/delete_lomba.php"
 
@@ -75,7 +75,7 @@ class MyLombaAdapter(
                     val obj = JSONObject(it)
                     if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
                         Toast.makeText(context, "Lomba berhasil dihapus", Toast.LENGTH_SHORT).show()
-                        listLomba.remove(lomba)
+                        listLomba.removeAt(position)
                         notifyDataSetChanged()
                     } else {
                         Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()

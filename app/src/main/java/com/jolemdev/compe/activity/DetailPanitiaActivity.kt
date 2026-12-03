@@ -55,8 +55,7 @@ class DetailPanitiaActivity : AppCompatActivity() {
             return
         }
         val intent = Intent(Intent.ACTION_VIEW)
-        val url = if (link.startsWith("http")) link else "https://$link"
-        intent.data = Uri.parse(url)
+        intent.data = Uri.parse(link)
         startActivity(Intent.createChooser(intent, "Buka link dengan"))
     }
 }

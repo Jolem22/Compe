@@ -128,7 +128,7 @@ class EditLombaActivity : AppCompatActivity() {
                     if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
                         finish()
                     }
-                } catch (e: Exception) {
+                } catch (e: Exception) { //catch ini tambahan dari AI (claude)
                     Log.e("apiresult", e.message.toString())
                     Toast.makeText(this, "Respons server tidak valid", Toast.LENGTH_SHORT).show()
                 }

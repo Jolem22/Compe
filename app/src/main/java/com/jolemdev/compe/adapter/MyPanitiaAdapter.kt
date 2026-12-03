@@ -56,14 +56,14 @@ class MyPanitiaAdapter(
             dialog.setTitle("Hapus Kepanitiaan")
             dialog.setMessage("Apakah Anda yakin ingin menghapus '${listPanitia[position].nama_acara}'?")
             dialog.setPositiveButton("Ya") { _, _ ->
-                deletePanitia(it.context, listPanitia[position])
+                deletePanitia(it.context, listPanitia[position], position)
             }
             dialog.setNegativeButton("Batal", null)
             dialog.show()
         }
     }
 
-    private fun deletePanitia(context: Context, panitia: Panitia) {
+    private fun deletePanitia(context: Context, panitia: Panitia, position: Int) {
         val q = Volley.newRequestQueue(context)
         val url = "http://10.0.2.2/uas_nmp/delete_panitia.php"
 
@@ -75,7 +75,7 @@ class MyPanitiaAdapter(
                     val obj = JSONObject(it)
                     if (obj.getString("result") == "OK" || obj.getString("result") == "SUCCESS") {
                         Toast.makeText(context, "Kepanitiaan berhasil dihapus", Toast.LENGTH_SHORT).show()
-                        listPanitia.remove(panitia)
+                        listPanitia.removeAt(position)
                         notifyDataSetChanged()
                     } else {
                         Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
